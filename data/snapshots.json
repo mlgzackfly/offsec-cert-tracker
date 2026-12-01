@@ -6375,10 +6375,10 @@
     },
     {
       "date": "2026-12-01",
-      "total_accounts": 1044,
-      "reported_total_accounts": 1044,
+      "total_accounts": 1045,
+      "reported_total_accounts": 1045,
       "accounts_with_credentials": 352,
-      "accounts_without_credentials": 692,
+      "accounts_without_credentials": 693,
       "certificates": {
         "KLCP": 9,
         "OSAI": 5,
@@ -6386,7 +6386,7 @@
         "OSCC-SEC": 20,
         "OSCC-SJD": 3,
         "OSCE3": 21,
-        "OSCP": 275,
+        "OSCP": 276,
         "OSCP+": 126,
         "OSDA": 43,
         "OSED": 34,
