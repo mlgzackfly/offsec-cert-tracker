@@ -7059,10 +7059,10 @@
     },
     {
       "date": "2026-12-07",
-      "total_accounts": 1049,
-      "reported_total_accounts": 1049,
+      "total_accounts": 1052,
+      "reported_total_accounts": 1052,
       "accounts_with_credentials": 354,
-      "accounts_without_credentials": 695,
+      "accounts_without_credentials": 698,
       "certificates": {
         "KLCP": 9,
         "OSAI": 5,
