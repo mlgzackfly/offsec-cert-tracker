@@ -7173,10 +7173,10 @@
     },
     {
       "date": "2026-12-08",
-      "total_accounts": 1056,
-      "reported_total_accounts": 1056,
+      "total_accounts": 1059,
+      "reported_total_accounts": 1059,
       "accounts_with_credentials": 355,
-      "accounts_without_credentials": 701,
+      "accounts_without_credentials": 704,
       "certificates": {
         "KLCP": 9,
         "OSAI": 5,
