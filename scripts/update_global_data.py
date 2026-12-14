@@ -1,47 +1,20 @@
 #!/usr/bin/env python3
 """Fetch and aggregate the full OffSec leaderboard into a global snapshot."""
-import http.client
 import json
 import re
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .leaderboard import API, PAGE_OVERLAP, PAGE_SIZE, fetch_page
+else:
+    from leaderboard import API, PAGE_OVERLAP, PAGE_SIZE, fetch_page
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "global-snapshots.json"
-API = "https://portal.offsec.com/services/competitions/v1/leaderboard/global"
-PAGE_SIZE = 1000
-PAGE_OVERLAP = 300
-RETRIES = 5
-
-
-def fetch_page(offset):
-    params = urllib.parse.urlencode({
-        "limit": PAGE_SIZE,
-        "offset": offset,
-        "timeFilter": "ALL_TIME",
-    })
-    request = urllib.request.Request(
-        f"{API}?{params}", headers={"User-Agent": "OffSec-Global-Cert-Tracker/1.0"}
-    )
-    for attempt in range(RETRIES):
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as error:
-            if error.code not in (408, 425, 429, 500, 502, 503, 504) or attempt == RETRIES - 1:
-                raise
-            delay = int(error.headers.get("Retry-After", 0) or 0) or min(2 ** attempt, 30)
-            time.sleep(delay)
-        except (TimeoutError, urllib.error.URLError, http.client.HTTPException, json.JSONDecodeError, OSError):
-            if attempt == RETRIES - 1:
-                raise
-            time.sleep(min(2 ** attempt, 30))
 
 
 def main():
@@ -91,23 +64,15 @@ def main():
                 country_certificates[country].update(certs)
 
     while True:
-        payload = fetch_page(offset)
-        rows = payload.get("data")
-        if not isinstance(rows, list) or not rows:
-            raise RuntimeError(f"API returned an empty or invalid page at offset {offset}.")
-        page_count = payload.get("count")
-        if not isinstance(page_count, int) or page_count < 1:
-            raise RuntimeError("API did not provide a valid global account count.")
-        expected_count = page_count
+        payload = fetch_page(offset, user_agent="OffSec-Global-Cert-Tracker/1.0")
+        expected_count = payload["count"]
 
-        for index, row in enumerate(rows):
+        for index, row in enumerate(payload["data"]):
             collect_row(row, offset + index)
 
-        offset += PAGE_SIZE - PAGE_OVERLAP
-        if not payload.get("hasNext"):
+        if not payload["hasNext"]:
             break
-        if offset >= expected_count:
-            raise RuntimeError("API still reports another page after its reported account count.")
+        offset += PAGE_SIZE - PAGE_OVERLAP
         progress = len(seen_user_ids) // 10000
         if progress > last_progress:
             print(f"Collected {len(seen_user_ids):,} / {expected_count:,} unique accounts.", flush=True)

@@ -22,7 +22,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry_deployment.outputs.page_url || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -45,4 +45,12 @@ jobs:
           path: _site
       - name: Deploy
         id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying Pages deployment
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 15
+      - name: Retry Pages deployment
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        id: retry_deployment
         uses: actions/deploy-pages@v5
