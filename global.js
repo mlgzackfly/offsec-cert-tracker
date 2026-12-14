@@ -1,15 +1,21 @@
 const translations = {
   en: {
-    taiwanLink: 'Taiwan edition ↗', globalLeaderboard: 'Global public leaderboard', languageLabel: 'Language', stampAria: 'Snapshot update information',
+    jumpToCountries: 'Find a country ↓', jumpToCertificates: 'Find a certificate ↓',
+    countrySearchLabel: 'Search by country name or code', countrySearchPlaceholder: 'e.g. Taiwan or TW',
+    countrySearchMatches: n => `${n} matching countries or regions`, noCountryMatches: 'No matching countries or regions',
+    certificateSearchLabel: 'Search certificates', certificateSearchPlaceholder: 'e.g. OSCP+',
+    certificateSearchMatches: n => `${n} matching certificates`, noCertificateMatches: 'No matching certificates',
+    certificateMapAction: cert => `Show ${cert} on the globe`,
+    globalNav: 'Global', taiwanNav: 'Taiwan', navigationLabel: 'Site navigation',
+    taiwanLink: 'Taiwan edition ↗', languageLabel: 'Language', stampAria: 'Snapshot update information',
     heroEyebrow: 'Worldwide · Public leaderboard data', heroTitle: 'OffSec Global<br><span>Certificate Map</span>',
-    heroLede: 'Explore public certificate counts from the global leaderboard. Rotate the globe and select a country to see its breakdown.',
-    latestSnapshot: 'Latest global snapshot', updateSchedule: 'Taipei time · Updated twice daily', loadingHistory: 'Loading history…',
+    heroLede: 'Explore public OffSec certificate counts by country.',
+    latestSnapshot: 'Latest data', loadingHistory: 'Loading history…',
     atLeast: 'At least', snapshots: n => `${n} daily global snapshots`, metricsLabel: 'OffSec global leaderboard statistics',
-    totalAccounts: 'Global leaderboard accounts', accountsCaption: 'Fetched and deduplicated', reported: n => `(API reports ${n})`,
-    credentialedAccounts: 'Accounts with at least one certificate', credentialedCaption: 'Leaderboard accounts with public certificates',
+    totalAccounts: 'Global leaderboard accounts', accountsCaption: 'Unique accounts', reported: n => `(API reports ${n})`,
+    credentialedAccounts: 'Accounts with at least one certificate',
     countriesWithAccounts: 'Countries / regions with accounts', unknownCountryCaption: 'accounts without a country',
-    certificateTypes: 'Public certificate types', certificateTypesCaption: 'Aggregated from the public global leaderboard',
-    globeEyebrow: 'Interactive globe', worldTitle: 'Where are certificate holders?',
+    certificateTypes: 'Public certificate types', worldTitle: 'Where are certificate holders?',
     worldDescription: 'Country colors show the selected total. Select a country or ranking entry for details.',
     globeMetric: 'Show on globe', globeMetricAria: 'Choose a statistic to show on the globe', credentialedAccountsShort: 'With at least one certificate', allAccounts: 'Leaderboard accounts',
     mapCertificatesTotal: 'Certificate total', mapAccountsTotal: 'Account total', mapCertificateLabel: 'By certificate',
@@ -29,16 +35,23 @@ const translations = {
     fetchError: 'Data could not be loaded', globeError: e => `Could not load the interactive globe: ${e}. Country rankings are still available.`
   },
   'zh-Hant': {
-    taiwanLink: '台灣版 ↗', globalLeaderboard: '全球公開排行榜', languageLabel: '語言', stampAria: '資料更新資訊',
+    jumpToCountries: '查國家 ↓', jumpToCertificates: '找證照 ↓',
+    countrySearchLabel: '搜尋國家名稱或代碼', countrySearchPlaceholder: '例如台灣或 TW',
+    countrySearchMatches: n => `找到 ${n} 個國家或地區`, noCountryMatches: '找不到符合的國家或地區',
+    certificateSearchLabel: '搜尋證照', certificateSearchPlaceholder: '例如 OSCP+',
+    certificateSearchMatches: n => `找到 ${n} 種證照`, noCertificateMatches: '找不到符合的證照',
+    certificateMapAction: cert => `在地球儀查看 ${cert}`,
+    globalNav: '全球', taiwanNav: '台灣', navigationLabel: '網站導覽',
+    taiwanLink: '台灣版 ↗', languageLabel: '語言', stampAria: '資料更新資訊',
     heroEyebrow: 'Worldwide · 公開排行榜資料', heroTitle: 'OffSec 全球<br><span>證照地圖</span>',
-    heroLede: '瀏覽全球公開證照統計，旋轉地球並選擇國家查看分布。',
-    latestSnapshot: '最新全球快照', updateSchedule: '台北時間 · 每日更新兩次', loadingHistory: '載入歷史資料…',
+    heroLede: '按國家查看 OffSec 公開證照分布。',
+    latestSnapshot: '最新資料', loadingHistory: '載入歷史資料…',
     atLeast: '至少', snapshots: n => `已累積 ${n} 日全球快照`, metricsLabel: 'OffSec 全球排行榜統計',
     totalAccounts: '全球排行榜帳號', accountsCaption: '分頁取得並去重', reported: n => `（API 回報 ${n}）`,
-    credentialedAccounts: '至少擁有一張證照', credentialedCaption: '排行榜帳號列有公開證照',
+    credentialedAccounts: '至少擁有一張證照',
     countriesWithAccounts: '有帳號的國家／地區', unknownCountryCaption: '個帳號未設定國家',
-    certificateTypes: '公開證照種類', certificateTypesCaption: '依全球排行榜公開資料彙總',
-    globeEyebrow: '互動地球', worldTitle: '證照持有人遍布哪裡？',
+    certificateTypes: '公開證照種類',
+    worldTitle: '證照持有人遍布哪裡？',
     worldDescription: '國家顏色代表所選統計總數；點選地球或國家排行查看詳細資料。',
     globeMetric: '地球顯示', globeMetricAria: '選擇地球顯示的統計項目', credentialedAccountsShort: '至少擁有一張證照', allAccounts: '排行榜帳號總數',
     mapCertificatesTotal: '證照總數', mapAccountsTotal: '帳號總數', mapCertificateLabel: '依證照',
@@ -58,16 +71,23 @@ const translations = {
     fetchError: '資料讀取失敗', globeError: e => `互動地球載入失敗：${e}。下方國家排行仍可使用。`
   },
   ja: {
-    taiwanLink: '台湾版 ↗', globalLeaderboard: 'グローバル公開ランキング', languageLabel: '言語', stampAria: 'スナップショット更新情報',
+    jumpToCountries: '国・地域を探す ↓', jumpToCertificates: '資格を探す ↓',
+    countrySearchLabel: '国・地域の名前やコードで検索', countrySearchPlaceholder: '例：台湾、TW',
+    countrySearchMatches: n => `該当する国・地域 ${n} 件`, noCountryMatches: '該当する国・地域がありません',
+    certificateSearchLabel: '資格を検索', certificateSearchPlaceholder: '例：OSCP+',
+    certificateSearchMatches: n => `該当する資格 ${n} 件`, noCertificateMatches: '該当する資格がありません',
+    certificateMapAction: cert => `地球儀で ${cert} の分布を見る`,
+    globalNav: '世界', taiwanNav: '台湾', navigationLabel: 'サイトナビゲーション',
+    taiwanLink: '台湾版 ↗', languageLabel: '言語', stampAria: 'スナップショット更新情報',
     heroEyebrow: 'Worldwide · 公開ランキングデータ', heroTitle: 'OffSec グローバル<br><span>資格マップ</span>',
-    heroLede: 'グローバルランキングの公開資格数を確認できます。地球を回転し、国を選択して内訳を表示します。',
-    latestSnapshot: '最新のグローバルスナップショット', updateSchedule: '台北時間 · 毎日2回更新', loadingHistory: '履歴を読み込み中…',
+    heroLede: '国・地域別の OffSec 公開資格保有数を確認できます。',
+    latestSnapshot: '最新データ', loadingHistory: '履歴を読み込み中…',
     atLeast: '少なくとも', snapshots: n => `グローバル履歴 ${n} 日分`, metricsLabel: 'OffSec グローバルランキング統計',
     totalAccounts: 'グローバルランキングのアカウント数', accountsCaption: 'ページごとに取得し重複を除外', reported: n => `（API 報告値 ${n}）`,
-    credentialedAccounts: '資格を1つ以上保有するアカウント', credentialedCaption: '公開資格が登録されたランキングアカウント',
+    credentialedAccounts: '資格を1つ以上保有するアカウント',
     countriesWithAccounts: 'アカウントがある国・地域', unknownCountryCaption: 'アカウントは国未設定',
-    certificateTypes: '公開資格の種類', certificateTypesCaption: '公開グローバルランキングを集計',
-    globeEyebrow: 'インタラクティブ地球儀', worldTitle: '資格保有者はどこにいる？',
+    certificateTypes: '公開資格の種類',
+    worldTitle: '資格保有者はどこにいる？',
     worldDescription: '国の色は選択した合計値を示します。地球またはランキングから国を選ぶと詳細を表示します。',
     globeMetric: '地球儀に表示', globeMetricAria: '地球儀に表示する統計を選択', credentialedAccountsShort: '資格を1つ以上保有', allAccounts: 'ランキングアカウント総数',
     mapCertificatesTotal: '資格総数', mapAccountsTotal: 'アカウント総数', mapCertificateLabel: '資格別',
@@ -106,8 +126,15 @@ const globalApi = {
 
 async function initGlobal() {
   const selector = document.querySelector('#language-selector');
-  try { currentLanguage = localStorage.getItem('offsec-global-language') || 'en'; } catch (_) { currentLanguage = 'en'; }
-  if (!translations[currentLanguage]) currentLanguage = 'en';
+  const supportedLanguages = new Map([['en', 'en'], ['zh', 'zh-Hant'], ['ja', 'ja']]);
+  const browserLanguage = navigator.languages
+    .map(locale => supportedLanguages.get(locale.toLowerCase().split('-')[0]))
+    .find(Boolean);
+  currentLanguage = browserLanguage || 'en';
+  try {
+    const savedLanguage = localStorage.getItem('offsec-global-language');
+    if (Object.hasOwn(translations, savedLanguage)) currentLanguage = savedLanguage;
+  } catch (_) {}
   selector.value = currentLanguage;
   selector.addEventListener('change', () => {
     currentLanguage = translations[selector.value] ? selector.value : 'en';
@@ -123,19 +150,29 @@ async function initGlobal() {
       if (globalApi.globe) updateGlobeColors();
     }
   });
+  selector.disabled = false;
   applyLanguage();
+  const countrySearch = document.querySelector('#country-search');
   const countrySelector = document.querySelector('#country-selector');
-  countrySelector.addEventListener('change', () => {
-    markManualCountrySelection();
-    const code = countrySelector.value;
-    if (!code) {
-      clearCountrySelection();
-      return;
-    }
-    const feature = globalApi.featureByCode.get(code);
-    const props = feature?.properties;
-    const coords = props ? { lat: props.LABEL_Y || 0, lng: props.LABEL_X || 0 } : null;
-    selectCountry(code, coords);
+  countrySearch.addEventListener('input', () => populateCountrySelector());
+  countrySearch.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !countrySearch.value.trim()) return;
+    const match = countrySelector.options[1];
+    if (match) selectCountryFromControl(match.value);
+  });
+  countrySelector.addEventListener('change', () => selectCountryFromControl(countrySelector.value));
+  const metricSelector = document.querySelector('#map-metric');
+  metricSelector.addEventListener('change', () => setMapMetric(metricSelector.value));
+  const certificateSearch = document.querySelector('#global-cert-search');
+  certificateSearch.addEventListener('input', filterGlobalCertificates);
+  document.querySelector('#global-cert-grid').addEventListener('click', event => {
+    const action = event.target.closest('.cert-action');
+    if (!action || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    metricSelector.value = `certificate:${encodeURIComponent(action.dataset.certificate)}`;
+    setMapMetric(metricSelector.value);
+    metricSelector.focus({ preventScroll: true });
+    document.querySelector('#world-title').scrollIntoView({ block: 'start' });
   });
   try {
     const response = await fetch('./data/global-snapshots.json', { cache: 'no-store' });
@@ -145,6 +182,8 @@ async function initGlobal() {
     globalApi.latest = history.snapshots?.at(-1);
     if (!globalApi.latest) throw new Error('No global snapshots available');
     renderGlobalSummary(history.snapshots);
+    populateMapMetricOptions();
+    metricSelector.disabled = false;
     renderGlobalCertificates();
 
     try {
@@ -157,7 +196,6 @@ async function initGlobal() {
         if (code && !globalApi.featureByCode.has(code)) globalApi.featureByCode.set(code, feature);
       });
       populateCountrySelector();
-      populateMapMetricOptions();
       renderCountryRanking();
       detectCountryByIp();
       initializeGlobe();
@@ -208,6 +246,8 @@ function applyLanguage() {
     const value = t(element.dataset.i18nAria);
     if (value !== undefined) element.setAttribute('aria-label', value);
   });
+  document.querySelector('#country-search').placeholder = t('countrySearchPlaceholder');
+  document.querySelector('#global-cert-search').placeholder = t('certificateSearchPlaceholder');
   document.title = currentLanguage === 'zh-Hant' ? 'OffSec 全球證照地圖與統計' : currentLanguage === 'ja' ? 'OffSec グローバル資格マップと統計' : 'OffSec Global Certificate Map and Statistics';
   const description = currentLanguage === 'zh-Hant'
     ? '每日統計 OffSec 全球排行榜公開證照持有人數，透過可旋轉世界地球查看各國分布。'
@@ -257,7 +297,7 @@ async function detectCountryByIp() {
       return;
     }
     globalApi.ipDetectedCountryCode = code;
-    populateCountrySelector([code]);
+    populateCountrySelector();
     const feature = globalApi.featureByCode.get(code);
     const props = feature?.properties;
     const coords = props ? { lat: props.LABEL_Y || 0, lng: props.LABEL_X || 0 } : null;
@@ -313,35 +353,58 @@ function countryName(feature, fallbackCode = null) {
   return feature?.properties?.ADMIN || feature?.properties?.NAME_EN || code || 'Unknown';
 }
 
-function populateCountrySelector(extraCodes = []) {
+function normalizeCountryQuery(value) {
+  return value.trim().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('臺', '台').toLowerCase();
+}
+
+function populateCountrySelector() {
   const selector = document.querySelector('#country-selector');
-  if (!selector || !globalApi.latest) return;
+  const search = document.querySelector('#country-search');
+  if (!globalApi.latest) return;
+  const query = normalizeCountryQuery(search.value);
   const selectedCode = globalApi.countryCode || '';
-  const placeholder = document.createElement('option');
-  placeholder.value = '';
-  placeholder.textContent = t('countryPickerPlaceholder');
   const codes = new Set([
     ...globalApi.features.map(countryCode),
     ...Object.keys(globalApi.latest.countries || {}),
-    ...extraCodes
+    globalApi.ipDetectedCountryCode
   ]);
   codes.delete(null);
   const names = [...codes]
     .filter(code => !isUnknownCountry(code))
-    .map(code => ({ code, name: countryName(globalApi.featureByCode.get(code), code) }))
-    .sort((a, b) => a.name.localeCompare(b.name, currentLanguage === 'zh-Hant' ? 'zh-TW' : currentLanguage === 'ja' ? 'ja-JP' : 'en'));
-  selector.replaceChildren(placeholder);
-  names.forEach(({ code, name }) => {
-    const option = document.createElement('option');
-    option.value = code;
-    option.textContent = name;
-    selector.append(option);
-  });
-  selector.value = selectedCode;
+    .map(code => {
+      const feature = globalApi.featureByCode.get(code);
+      const name = countryName(feature, code);
+      const terms = [code, name, feature?.properties?.NAME_EN, feature?.properties?.ADMIN]
+        .filter(Boolean).map(normalizeCountryQuery);
+      return { code, name, terms };
+    })
+    .filter(({ terms }) => !query || terms.some(term => term.includes(query)))
+    .sort((a, b) => Number(b.terms.includes(query)) - Number(a.terms.includes(query)) || a.name.localeCompare(b.name, currentLanguage));
+  const placeholder = new Option(t(names.length ? 'countryPickerPlaceholder' : 'noCountryMatches'), '');
+  selector.replaceChildren(placeholder, ...names.map(({ code, name }) => new Option(`${name} (${code})`, code)));
+  selector.value = names.some(({ code }) => code === selectedCode) ? selectedCode : '';
+  search.disabled = false;
+  selector.disabled = !names.length;
+  const status = document.querySelector('#country-search-status');
+  status.textContent = !query ? '' : names.length
+    ? t('countrySearchMatches')(globalNumber.format(names.length)) : t('noCountryMatches');
+}
+
+function selectCountryFromControl(code) {
+  markManualCountrySelection();
+  document.querySelector('#country-search').value = '';
+  populateCountrySelector();
+  if (!code) {
+    clearCountrySelection();
+    return;
+  }
+  const props = globalApi.featureByCode.get(code)?.properties;
+  selectCountry(code, props ? { lat: props.LABEL_Y || 0, lng: props.LABEL_X || 0 } : null);
 }
 
 function clearCountrySelection() {
   globalApi.countryCode = null;
+  document.querySelector('#country-selector').value = '';
   document.querySelector('#country-prompt').hidden = false;
   document.querySelector('#country-detail').hidden = true;
   document.querySelectorAll('.country-rank-button').forEach(button => button.classList.remove('is-selected'));
@@ -396,35 +459,29 @@ function renderCountryRanking() {
   const countryData = globalApi.latest?.countries || {};
   const ranking = Object.entries(countryData)
     .filter(([code]) => !isUnknownCountry(code))
-    .map(([code, value]) => ({ code, value, feature: globalApi.featureByCode.get(code) }))
+    .map(([code, value]) => ({ code, value }))
     .sort((a, b) => metricValue(b.value) - metricValue(a.value) || a.code.localeCompare(b.code))
     .slice(0, 12);
   const list = document.querySelector('#country-ranking');
   list.replaceChildren();
-  ranking.forEach(({ code, value, feature }, index) => {
+  ranking.forEach(({ code, value }, index) => {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'country-rank-button';
+    button.classList.toggle('is-selected', globalApi.countryCode === code);
     button.dataset.countryCode = code;
     const rank = document.createElement('span');
     rank.className = 'country-rank-number';
     rank.textContent = String(index + 1).padStart(2, '0');
     const name = document.createElement('span');
     name.className = 'country-rank-name';
-    name.textContent = countryName(feature, code);
+    name.textContent = countryName(globalApi.featureByCode.get(code), code);
     const count = document.createElement('strong');
     count.className = 'country-rank-count';
     setAtLeast(count, globalNumber.format(metricValue(value)));
     button.append(rank, name, count);
-    button.addEventListener('click', () => {
-      markManualCountrySelection();
-      const coords = feature?.properties;
-      selectCountry(code, coords ? { lat: coords.LABEL_Y || 0, lng: coords.LABEL_X || 0 } : null);
-      if (globalApi.globe && coords) {
-        globalApi.globe.pointOfView({ lat: coords.LABEL_Y || 0, lng: coords.LABEL_X || 0, altitude: 1.5 }, 700);
-      }
-    });
+    button.addEventListener('click', () => selectCountryFromControl(code));
     item.append(button);
     list.append(item);
   });
@@ -436,7 +493,9 @@ function renderCountryRanking() {
 
 function selectCountry(code, coordinates) {
   globalApi.countryCode = code;
-  document.querySelector('#country-selector').value = code || '';
+  const selector = document.querySelector('#country-selector');
+  selector.value = code;
+  if (selector.selectedIndex === -1) selector.value = '';
   const feature = globalApi.featureByCode.get(code);
   const record = globalApi.latest.countries?.[code] || { accounts: 0, accounts_with_credentials: 0, certificates: {} };
   document.querySelector('#country-prompt').hidden = true;
@@ -516,10 +575,19 @@ function polygonTooltip(feature) {
 function updateGlobeColors() {
   const countries = globalApi.latest.countries || {};
   const maxValue = Math.max(...Object.values(countries).map(metricValue), 1);
-  globalApi.globe
-    .polygonCapColor(feature => colorFor(metricValue(countries[countryCode(feature)]), maxValue))
-    .polygonAltitude(feature => metricValue(countries[countryCode(feature)]) ? 0.006 : 0.0015);
+  globalApi.globe?.polygonCapColor(feature => colorFor(metricValue(countries[countryCode(feature)]), maxValue))
+    .polygonAltitude(feature => countryCode(feature) === globalApi.countryCode ? 0.012 : metricValue(countries[countryCode(feature)]) ? 0.006 : 0.0015);
   document.querySelector('#map-legend-max').textContent = globalNumber.format(maxValue);
+}
+
+function setMapMetric(value) {
+  const prefix = 'certificate:';
+  const byCertificate = value.startsWith(prefix);
+  globalApi.metric = byCertificate ? 'certificates' : value;
+  globalApi.selectedCertificate = byCertificate ? decodeURIComponent(value.slice(prefix.length)) : null;
+  renderCountryRanking();
+  updateGlobeColors();
+  updateSelectedCountryRank();
 }
 
 function initializeGlobe() {
@@ -543,6 +611,8 @@ function initializeGlobe() {
     .polygonsTransitionDuration(300)
     .onPolygonClick((feature, _event, coords) => {
       markManualCountrySelection();
+      document.querySelector('#country-search').value = '';
+      populateCountrySelector();
       selectCountry(countryCode(feature), coords);
     });
 
@@ -561,19 +631,6 @@ function initializeGlobe() {
   globalApi.globeState = 'ready';
   renderGlobeStatus();
 
-  const metricSelector = document.querySelector('#map-metric');
-  metricSelector.addEventListener('change', () => {
-    if (metricSelector.value.startsWith('certificate:')) {
-      globalApi.metric = 'certificates';
-      globalApi.selectedCertificate = decodeURIComponent(metricSelector.value.slice('certificate:'.length));
-    } else {
-      globalApi.metric = metricSelector.value;
-      globalApi.selectedCertificate = null;
-    }
-    renderCountryRanking();
-    updateGlobeColors();
-    updateSelectedCountryRank();
-  });
   const resizeObserver = new ResizeObserver(() => {
     globalApi.globe.width(container.clientWidth).height(container.clientHeight);
   });
@@ -588,7 +645,7 @@ function renderGlobalCertificates() {
   const grid = document.querySelector('#global-cert-grid');
   grid.replaceChildren();
   document.querySelector('#global-cert-section-count').textContent = globalNumber.format(certs.length);
-  certs.forEach((cert, index) => {
+  certs.forEach(cert => {
     const card = document.createElement('article');
     card.className = 'cert-card';
     const badgeFrame = document.createElement('div');
@@ -608,11 +665,14 @@ function renderGlobalCertificates() {
 
     const info = document.createElement('div');
     info.className = 'cert-info';
-    const kicker = document.createElement('span');
-    kicker.className = 'cert-kicker';
-    kicker.textContent = `${currentLanguage === 'zh-Hant' ? '全球證照' : currentLanguage === 'ja' ? 'グローバル資格' : 'GLOBAL CERTIFICATE'} ${String(index + 1).padStart(2, '0')}`;
     const title = document.createElement('h3');
-    title.textContent = cert;
+    const action = document.createElement('a');
+    action.className = 'cert-action';
+    action.href = '#world-title';
+    action.dataset.certificate = cert;
+    action.textContent = cert;
+    action.setAttribute('aria-label', t('certificateMapAction')(cert));
+    title.append(action);
     const count = document.createElement('div');
     count.className = 'cert-count';
     const value = document.createElement('strong');
@@ -620,10 +680,24 @@ function renderGlobalCertificates() {
     const unit = document.createElement('span');
     unit.textContent = currentLanguage === 'zh-Hant' ? '人' : currentLanguage === 'ja' ? '人' : 'holders';
     count.append(value, unit);
-    info.append(kicker, title, count);
+    info.append(title, count);
     card.append(badgeFrame, info);
     grid.append(card);
   });
+  document.querySelector('#global-cert-search').disabled = false;
+  filterGlobalCertificates();
+}
+
+function filterGlobalCertificates() {
+  const query = document.querySelector('#global-cert-search').value.trim().toLowerCase();
+  let matches = 0;
+  for (const action of document.querySelectorAll('#global-cert-grid .cert-action')) {
+    const visible = action.dataset.certificate.toLowerCase().includes(query);
+    action.closest('.cert-card').hidden = !visible;
+    if (visible) matches += 1;
+  }
+  document.querySelector('#global-cert-search-status').textContent = !query ? '' : matches
+    ? t('certificateSearchMatches')(globalNumber.format(matches)) : t('noCertificateMatches');
 }
 
 initGlobal();

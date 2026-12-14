@@ -1,109 +1,165 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182d32">
-  <meta name="description" content="每日追蹤台灣 OffSec 帳號公開證照與持有人數。">
+  <meta name="description" content="Explore public OffSec certificate counts worldwide on an interactive, rotatable globe.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://mlgzackfly.github.io/offsec-tw-cert-tracker/">
+  <link rel="canonical" href="https://offsec.mlgzackfly.tw/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:site_name" content="台灣 OffSec 證照觀察">
-  <meta property="og:title" content="台灣 OffSec 證照統計與排行榜">
-  <meta property="og:description" content="每日追蹤台灣 OffSec 帳號公開證照與持有人數。">
-  <meta property="og:url" content="https://mlgzackfly.github.io/offsec-tw-cert-tracker/">
-  <meta property="og:image" content="https://mlgzackfly.github.io/offsec-tw-cert-tracker/assets/og-preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="台灣 OffSec 證照觀察：每日追蹤公開證照與持有人數">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="OffSec Certificate Tracker">
+  <meta property="og:title" content="OffSec Global Certificate Map and Statistics">
+  <meta property="og:description" content="Explore public OffSec certificate counts worldwide on an interactive, rotatable globe.">
+  <meta property="og:url" content="https://offsec.mlgzackfly.tw/">
+  <meta property="og:image" content="https://offsec.mlgzackfly.tw/assets/offsec-logo.png">
+  <meta property="og:image:width" content="840">
+  <meta property="og:image:height" content="280">
+  <meta property="og:image:alt" content="OffSec — The Path to a Secure Future">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="台灣 OffSec 證照統計與排行榜">
-  <meta name="twitter:description" content="每日追蹤台灣 OffSec 帳號公開證照與持有人數。">
-  <meta name="twitter:image" content="https://mlgzackfly.github.io/offsec-tw-cert-tracker/assets/og-preview.png">
-  <meta name="twitter:image:alt" content="台灣 OffSec 證照觀察：每日追蹤公開證照與持有人數">
-  <title>台灣 OffSec 證照統計與排行榜</title>
-  <script id="seo-schema" type="application/ld+json">{}</script>
-  <link rel="stylesheet" href="style.css">
+  <meta name="twitter:title" content="OffSec Global Certificate Map and Statistics">
+  <meta name="twitter:description" content="Explore public OffSec certificate counts worldwide on an interactive, rotatable globe.">
+  <meta name="twitter:image" content="https://offsec.mlgzackfly.tw/assets/offsec-logo.png">
+  <meta name="twitter:image:alt" content="OffSec — The Path to a Secure Future">
+  <title>OffSec Global Certificate Map and Statistics</title>
+  <link rel="stylesheet" href="style.css?v=dashboard-controls">
+  <link rel="stylesheet" href="global.css?v=dashboard-controls">
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
+  <script src="global.js?v=dashboard-controls" defer></script>
 </head>
-<body>
+<body class="global-page">
   <header class="topbar">
-    <a class="brand" href="./" aria-label="台灣 OffSec 證照觀察首頁">
+    <a class="brand" href="./" aria-label="OffSec Certificate Tracker home">
       <span class="brand-mark">O</span>
-      <span>OFFSEC <b>/</b> TAIWAN</span>
+      <span>OFFSEC <b>/</b> GLOBAL</span>
     </a>
-    <div class="topbar-meta"><span class="live-dot"></span><span>每日更新</span><span class="topbar-divider"></span><span>資料公開觀察</span><span class="topbar-divider"></span><a class="page-switch" href="global.html">全球版 ↗</a></div>
+    <div class="topbar-tools">
+      <nav class="site-nav" aria-label="Site navigation" data-i18n-aria="navigationLabel">
+        <a href="./" aria-current="page" data-i18n="globalNav">Global</a>
+        <a href="taiwan.html" data-i18n="taiwanNav">Taiwan</a>
+      </nav>
+      <label class="language-control">
+        <span class="sr-only" data-i18n="languageLabel">Language</span>
+        <select id="language-selector" aria-label="Language" data-i18n-aria="languageLabel" disabled>
+          <option value="en">EN</option>
+          <option value="zh-Hant">繁中</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero global-hero">
       <div class="hero-copy">
-        <p class="eyebrow">台灣社群 · 公開排行榜資料</p>
-        <h1>台灣 OffSec<br><span>證照觀察</span></h1>
-        <p class="hero-lede">看看台灣 OffSec 帳號公開了哪些證照，還有持有人數如何隨時間變化。</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Worldwide · Public leaderboard data</p>
+        <h1 data-i18n="heroTitle">OffSec Global<br><span>Certificate Map</span></h1>
+        <p class="hero-lede" data-i18n="heroLede">Explore public OffSec certificate counts by country.</p>
+        <div class="hero-actions"><a class="hero-action" href="#world-title" data-i18n="jumpToCountries">Find a country ↓</a><a href="#global-cert-title" data-i18n="jumpToCertificates">Find a certificate ↓</a></div>
       </div>
-      <aside class="hero-stamp" aria-label="資料更新資訊">
-        <span class="stamp-label">最新資料</span>
-        <strong id="snapshot-date">—</strong>
-        <span class="stamp-caption">台北時間 · 每日更新</span>
-        <span class="stamp-index">TW <i>／</i> ALL TIME</span>
+      <aside class="hero-stamp" aria-label="Snapshot update information" data-i18n-aria="stampAria">
+        <span class="stamp-label" data-i18n="latestSnapshot">Latest data</span>
+        <strong id="global-snapshot-date">—</strong>
+        <span class="stamp-caption" id="global-snapshot-count">Loading history…</span>
       </aside>
-      <div class="hero-bottom"><span>OFFSEC COMMUNITY INDEX</span><span id="snapshot-count">載入歷史資料…</span></div>
     </section>
 
-    <section class="metrics" aria-label="台灣 OffSec 帳號統計">
-      <article class="metric metric-dark">
-        <div class="metric-label"><span class="metric-number">01</span><h2>OffSec 台灣帳號</h2></div>
-        <div class="metric-value-line"><strong id="total-count">—</strong><span class="metric-delta" id="delta-accounts" aria-label="較前一日變化">—</span></div>
-        <p>OffSec 全球排行榜中，國家標記為 TW 的帳號</p>
-      </article>
-      <article class="metric metric-accent">
-        <div class="metric-label"><span class="metric-number">02</span><h2>擁有一張以上證照的帳號</h2></div>
-        <div class="metric-value-line"><strong id="credentialed-count">—</strong><span class="metric-delta" id="delta-credentialed" aria-label="較前一日變化">—</span></div>
-        <p><span id="credentialed-share">—</span> 的台灣排行榜帳號有公開證照</p>
-      </article>
+    <section class="metrics global-metrics" aria-label="OffSec global leaderboard statistics" data-i18n-aria="metricsLabel">
+      <article class="metric metric-dark"><div class="metric-label"><h2 data-i18n="totalAccounts">Global leaderboard accounts</h2></div><strong id="global-total-count">—</strong><p><span data-i18n="accountsCaption">Unique accounts</span> <span id="global-account-reconciliation"></span></p></article>
+      <article class="metric metric-accent"><div class="metric-label"><h2 data-i18n="credentialedAccounts">Accounts with at least one certificate</h2></div><strong id="global-credentialed-count">—</strong></article>
+      <article class="metric metric-light"><div class="metric-label"><h2 data-i18n="countriesWithAccounts">Countries / regions with accounts</h2></div><strong id="global-country-count">—</strong><p><span id="global-unknown-count">—</span> <span data-i18n="unknownCountryCaption">accounts without a country</span></p></article>
+      <article class="metric metric-purple"><div class="metric-label"><h2 data-i18n="certificateTypes">Public certificate types</h2></div><strong id="global-cert-count">—</strong></article>
     </section>
 
-    <section class="trend-section" aria-labelledby="trend-title">
+    <section class="world-section" aria-labelledby="world-title">
       <div class="section-intro">
-        <div><p class="eyebrow">每日快照</p><h2 id="trend-title">持有人數趨勢</h2></div>
-        <p>依日期呈現至少追蹤到的持有人數，橫軸每 30 天標示一個刻度。</p>
+        <h2 id="world-title" data-i18n="worldTitle">Where are certificate holders?</h2>
+        <p data-i18n="worldDescription">Country colors show the selected total. Select a country or ranking entry for details.</p>
       </div>
-      <div class="trend-card">
-        <div class="trend-toolbar">
-          <label for="chart-cert">查看證照</label>
-          <select id="chart-cert" aria-label="選擇要查看趨勢的證照"></select>
-          <span id="chart-current" class="trend-current">—</span>
+      <div class="world-controls">
+        <div class="country-search-group">
+          <label for="country-search" data-i18n="countrySearchLabel">Search by country name or code</label>
+          <input type="search" id="country-search" placeholder="e.g. Taiwan or TW" aria-controls="country-selector" disabled>
         </div>
-        <div class="chart-wrap"><svg id="trend-chart" role="img" aria-label="所選證照的持有人數趨勢圖" viewBox="0 0 900 300" preserveAspectRatio="none"></svg></div>
-        <div class="chart-foot"><span id="chart-first">開始追蹤</span><span id="chart-latest">最新</span></div>
+        <div>
+          <label for="country-selector" data-i18n="countryPickerLabel">Choose a country or region</label>
+          <select id="country-selector" disabled>
+            <option value="" data-i18n="countryPickerPlaceholder">Choose a country or region…</option>
+          </select>
+        </div>
+        <div>
+          <label for="map-metric" data-i18n="globeMetric">Show on globe</label>
+          <select id="map-metric" disabled>
+              <option value="certificates" selected data-i18n="mapCertificatesTotal">Certificate total</option>
+              <option value="accounts" data-i18n="mapAccountsTotal">Account total</option>
+          </select>
+        </div>
+        <p id="country-search-status" role="status"></p>
       </div>
+      <div class="world-dashboard">
+        <article class="world-map-card">
+          <div id="world-globe" class="world-globe" role="img" aria-label="Interactive globe colored by public OffSec account and certificate counts" data-i18n-aria="globeAria"></div>
+          <p id="globe-status" class="globe-status">Loading globe and country statistics…</p>
+          <div class="map-legend"><span data-i18n="fewer">Fewer</span><i></i><span data-i18n="more">More</span><span id="map-legend-max">—</span></div>
+        </article>
+
+        <article class="country-ranking-card country-ranking-wide">
+          <div class="ranking-heading"><div><p class="eyebrow">COUNTRY RANKING</p><h3 id="country-ranking-title">Certificate total</h3></div><span id="ranking-count">—</span></div>
+          <ol id="country-ranking" class="country-ranking"></ol>
+        </article>
+
+        <aside class="world-side">
+          <article class="country-detail-card" aria-live="polite">
+            <p class="eyebrow" data-i18n="countryData">Country details</p>
+            <p class="ip-country-note"><span data-i18n="ipLookupPrefix">For IP-based country selection, this page queries</span> <a href="https://ipapi.co/" target="_blank" rel="noreferrer">ipapi.co</a><span data-i18n="ipLookupSuffix">; the service receives your public IP.</span></p>
+            <span id="ip-country-status" class="ip-country-status" aria-live="polite"></span>
+            <div id="country-prompt" class="country-prompt" data-i18n="countryPrompt">Select a country on the globe or choose one from the ranking.</div>
+            <div id="country-detail" hidden>
+              <span id="country-code" class="country-code">—</span>
+              <h3 id="country-name">—</h3>
+              <div class="country-global-rank"><span data-i18n="globalRankLabel">Global rank</span><strong id="country-global-rank">—</strong><small id="country-rank-metric">by certificate total</small></div>
+              <div class="country-stats">
+                <div><span data-i18n="allAccounts">Leaderboard accounts</span><strong id="country-accounts">—</strong></div>
+                <div><span data-i18n="credentialedAccountsShort">With at least one certificate</span><strong id="country-credentialed">—</strong></div>
+              </div>
+              <h4 data-i18n="certificateHolders">Public certificate holders</h4>
+              <ul id="country-cert-list" class="country-cert-list"></ul>
+            </div>
+          </article>
+          <article class="country-unknown-card">
+            <p class="eyebrow" data-i18n="unknownCountryEyebrow">COUNTRY NOT SET</p>
+            <h3 data-i18n="unknownCountryTitle">Unknown / country not set</h3>
+            <div class="unknown-country-count"><strong id="unknown-country-accounts">—</strong><span data-i18n="unknownCountryAccounts">accounts without a country in their profile</span></div>
+          </article>
+        </aside>
+      </div>
+      <aside class="country-coverage-note" aria-label="Country-level data note" data-i18n-aria="coverageNoteTitle">
+        <strong data-i18n="coverageNoteTitle">Country-level estimate</strong>
+        <p data-i18n="coverageNoteText">Because country values come from profile settings, certificate counts by country may differ slightly from the actual distribution.</p>
+      </aside>
     </section>
 
-    <section class="podium-section" aria-labelledby="podium-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">持證照數排行</p><h2 id="podium-title">誰擁有最多證照？</h2></div>
-        <p>依持有證照張數排序；張數相同時依 OffSec 排行榜分數排序。</p>
-      </div>
-      <div id="podium" class="podium" aria-live="polite"></div>
-    </section>
-
-    <section class="cert-section" aria-labelledby="cert-title">
+    <section class="global-cert-section" aria-labelledby="global-cert-title">
       <div class="section-intro cert-intro">
-        <div><p class="eyebrow">證照圖鑑</p><h2 id="cert-title">台灣帳號公開的證照</h2></div>
-        <p><span id="cert-type-count">—</span> 種證照 · 紅色標記為 <span id="cert-compare-period">較前一日</span> 人數變化</p>
+        <div><p class="eyebrow" data-i18n="certificateCatalog">Certificate directory</p><h2 id="global-cert-title" data-i18n="certificateTitle">How many people hold each certificate?</h2></div>
+        <p><span id="global-cert-section-count">—</span> <span data-i18n="certificateCountCaption">public certificates · each account is counted once per certificate</span></p>
       </div>
-      <div id="cert-grid" class="cert-grid" aria-live="polite"></div>
+      <div class="cert-finder">
+        <label for="global-cert-search" data-i18n="certificateSearchLabel">Search certificates</label>
+        <input type="search" id="global-cert-search" placeholder="e.g. OSCP+" aria-controls="global-cert-grid" disabled>
+        <p id="global-cert-search-status" role="status"></p>
+      </div>
+      <div id="global-cert-grid" class="cert-grid" aria-live="polite"></div>
     </section>
 
-    <section class="data-note" aria-label="資料說明">
+    <section class="data-note" aria-label="Data notes" data-i18n-aria="dataNotes">
       <div class="note-mark">i</div>
-      <div><h2>資料怎麼統計</h2><p>數字來自 OffSec Portal 公開排行榜 API，顯示「至少」是因為排行榜資料可能不完整或變動。證照人數以排行榜帳號為計數單位，同一帳號在同一證照只計一次；網站以「人」呈現，並非 OffSec 官方去重後的個人名冊。同一帳號可同時擁有多張證照。帳號狀態、國家設定或 API 變動都可能影響結果。</p>
-      <a href="https://portal.offsec.com/services/competitions/v1/leaderboard/global?limit=1000&amp;offset=0&amp;timeFilter=ALL_TIME&amp;countryCode=TW" target="_blank" rel="noreferrer">查看 OffSec Portal 資料來源 ↗</a></div>
+      <div><h2 data-i18n="dataTitle">About these statistics</h2><p data-i18n="dataDescription">Data comes from the public OffSec Portal global leaderboard. Pages are aggregated by leaderboard account; only global and country totals are stored, not account-level records. Certificate counts reflect public leaderboard accounts and may differ from an official deduplicated holder list. Accounts without a country are included in the global total. Country boundaries: Natural Earth 1:110m. Interactive globe: Globe.GL.</p>
+      <a href="https://portal.offsec.com/services/competitions/v1/leaderboard/global?limit=1000&amp;offset=0&amp;timeFilter=ALL_TIME" target="_blank" rel="noreferrer" data-i18n="sourceLink">View OffSec Portal source ↗</a></div>
     </section>
   </main>
 
-  <footer><a class="footer-brand" href="./">OFFSEC / TAIWAN</a><span>公開資料每日觀察 <i>·</i> 時間採台北時區</span></footer>
-  <script src="app.js" defer></script>
+  <footer><a class="footer-brand" href="./">OFFSEC / GLOBAL</a><span><a class="footer-link" href="taiwan.html" data-i18n="taiwanLink">Taiwan edition</a><i>·</i> Natural Earth boundaries <i>·</i> <a class="footer-link" href="https://github.com/mlgzackfly/offsec-cert-tracker" target="_blank" rel="noreferrer" data-i18n="githubProject">GitHub project ↗</a><i>·</i> <span data-i18n="taipeiTime">Times shown in Taipei time</span></span></footer>
 </body>
 </html>

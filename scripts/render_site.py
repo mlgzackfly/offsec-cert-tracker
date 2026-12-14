@@ -6,9 +6,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = "https://mlgzackfly.github.io/offsec-tw-cert-tracker/"
-TEMPLATE = ROOT / "index.html"
+SITE_URL = "https://offsec.mlgzackfly.tw/"
+TAIWAN_URL = f"{SITE_URL}taiwan.html"
+TEMPLATE = ROOT / "taiwan.html"
 HISTORY_FILE = ROOT / "data" / "snapshots.json"
+GLOBAL_HISTORY_FILE = ROOT / "data" / "global-snapshots.json"
 
 
 def render_podium(holders):
@@ -44,7 +46,7 @@ def render_podium(holders):
 def render_certificates(counts, badges, previous, current_date):
     certs = sorted(counts, key=lambda cert: (-counts[cert], cert))
     cards = []
-    for index, cert in enumerate(certs, start=1):
+    for cert in certs:
         safe_cert = html.escape(cert)
         image_url = badges.get(cert, "")
         image = (
@@ -65,8 +67,9 @@ def render_certificates(counts, badges, previous, current_date):
         cards.append(
             f'<article class="cert-card"><div class="badge-frame">{image}'
             f'<span class="badge-fallback">{html.escape(cert[:1])}</span></div>'
-            f'<div class="cert-info"><span class="cert-kicker">CERTIFICATE {index:02}</span>'
-            f'<h3>{safe_cert}</h3><div class="cert-count"><strong>{counts[cert]:,}</strong><span>人</span>{delta_markup}</div></div></article>'
+            f'<div class="cert-info"><h3><a class="cert-action" href="#trend-title" '
+            f'data-certificate="{safe_cert}" aria-label="查看 {safe_cert} 趨勢">{safe_cert}</a></h3>'
+            f'<div class="cert-count"><strong>{counts[cert]:,}</strong><span>人</span>{delta_markup}</div></div></article>'
         )
     return certs, "".join(cards)
 
@@ -111,8 +114,8 @@ def render(history, output_path):
         '<meta property="og:description" content="每日追蹤台灣 OffSec 帳號公開證照與持有人數。">':
             f'<meta property="og:description" content="{html.escape(description, quote=True)}">',
         '<strong id="snapshot-date">—</strong>': f'<strong id="snapshot-date">{html.escape(latest["date"])}</strong>',
-        '<span id="snapshot-count">載入歷史資料…</span>':
-            f'<span id="snapshot-count">已累積 {len(snapshots):,} 日快照</span>',
+        '<span class="stamp-caption" id="snapshot-count">載入歷史資料…</span>':
+            f'<span class="stamp-caption" id="snapshot-count">已累積 {len(snapshots):,} 日快照</span>',
         '<strong id="total-count">—</strong>':
             f'<strong id="total-count">{latest.get("total_accounts", 0):,}</strong>',
         '<strong id="credentialed-count">—</strong>':
@@ -141,7 +144,7 @@ def render(history, output_path):
         "@type": "WebSite",
         "name": "台灣 OffSec 證照觀察",
         "alternateName": "Taiwan OffSec Certificate Tracker",
-        "url": SITE_URL,
+        "url": TAIWAN_URL,
         "inLanguage": "zh-TW",
     }
     schema_html = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
@@ -150,11 +153,13 @@ def render(history, output_path):
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(template, encoding="utf-8")
+    global_snapshots = json.loads(GLOBAL_HISTORY_FILE.read_text(encoding="utf-8")).get("snapshots", [])
+    global_last_modified = f'<lastmod>{global_snapshots[-1]["date"]}</lastmod>' if global_snapshots else ""
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{SITE_URL}</loc><lastmod>{latest["date"]}</lastmod><changefreq>daily</changefreq></url>\n'
-        f'  <url><loc>{SITE_URL}global.html</loc><lastmod>{latest["date"]}</lastmod><changefreq>daily</changefreq></url>\n'
+        f'  <url><loc>{SITE_URL}</loc>{global_last_modified}<changefreq>daily</changefreq></url>\n'
+        f'  <url><loc>{TAIWAN_URL}</loc><lastmod>{latest["date"]}</lastmod><changefreq>daily</changefreq></url>\n'
         '</urlset>\n'
     )
     (output_path.parent / "sitemap.xml").write_text(sitemap, encoding="utf-8")
@@ -166,7 +171,7 @@ def render(history, output_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True, help="Path to the rendered index.html")
+    parser.add_argument("--output", type=Path, required=True, help="Path to the rendered taiwan.html")
     args = parser.parse_args()
     history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
     render(history, args.output)

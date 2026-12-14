@@ -32,8 +32,9 @@ jobs:
       - name: Prepare site artifact
         run: |
           mkdir -p _site/data
-          python scripts/render_site.py --output _site/index.html
-          python scripts/render_global_site.py --output _site/global.html
+          python scripts/render_global_site.py --output _site/index.html
+          python scripts/render_site.py --output _site/taiwan.html
+          cp global.html _site/
           cp style.css global.css app.js global.js _site/
           cp -R assets _site/assets
           cp data/snapshots.json data/global-snapshots.json _site/data/

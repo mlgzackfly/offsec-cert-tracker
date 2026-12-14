@@ -1,6 +1,9 @@
 const numberFormat = new Intl.NumberFormat('zh-TW');
+const dayMs = 24 * 60 * 60 * 1000;
 let snapshots = [];
 let latest = {};
+let chartDay = null;
+let chartLayout = null;
 
 function setAtLeast(element, value, unit = '') {
   const prefix = document.createElement('span');
@@ -42,10 +45,10 @@ function render() {
 
   const select = document.querySelector('#chart-cert');
   select.replaceChildren(...certs.map(cert => new Option(cert, cert)));
-  select.addEventListener('change', drawChart);
   renderPodium(latest.top_holders || []);
   renderCertificateCards(certs, certificateBadges, snapshots.at(-2));
-  drawChart();
+  if (certs.length) initializeChart();
+  initializeCertificateSearch();
 }
 
 function formatDelta(value) {
@@ -175,7 +178,7 @@ function renderCertificateCards(certs, badges, previous) {
   const grid = document.querySelector('#cert-grid');
   grid.replaceChildren();
 
-  certs.forEach((cert, index) => {
+  certs.forEach(cert => {
     const card = document.createElement('article');
     card.className = 'cert-card';
 
@@ -183,11 +186,14 @@ function renderCertificateCards(certs, badges, previous) {
 
     const info = document.createElement('div');
     info.className = 'cert-info';
-    const kicker = document.createElement('span');
-    kicker.className = 'cert-kicker';
-    kicker.textContent = `CERTIFICATE ${String(index + 1).padStart(2, '0')}`;
     const title = document.createElement('h3');
-    title.textContent = cert;
+    const action = document.createElement('a');
+    action.className = 'cert-action';
+    action.href = '#trend-title';
+    action.dataset.certificate = cert;
+    action.textContent = cert;
+    action.setAttribute('aria-label', `查看 ${cert} 趨勢`);
+    title.append(action);
     const count = document.createElement('div');
     count.className = 'cert-count';
     const value = document.createElement('strong');
@@ -207,9 +213,37 @@ function renderCertificateCards(certs, badges, previous) {
         count.append(change);
       }
     }
-    info.append(kicker, title, count);
+    info.append(title, count);
     card.append(badgeFrame, info);
     grid.append(card);
+  });
+}
+
+function initializeCertificateSearch() {
+  const search = document.querySelector('#cert-search');
+  const grid = document.querySelector('#cert-grid');
+  const status = document.querySelector('#cert-search-status');
+  search.disabled = false;
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    for (const action of grid.querySelectorAll('.cert-action')) {
+      const visible = action.dataset.certificate.toLowerCase().includes(query);
+      action.closest('.cert-card').hidden = !visible;
+      if (visible) matches += 1;
+    }
+    status.textContent = !query ? '' : matches ? `找到 ${matches} 種證照` : '找不到符合的證照';
+  });
+  grid.addEventListener('click', event => {
+    const action = event.target.closest('.cert-action');
+    if (!action || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const select = document.querySelector('#chart-cert');
+    select.value = action.dataset.certificate;
+    chartDay = null;
+    drawChart();
+    select.focus({ preventScroll: true });
+    document.querySelector('#trend-title').scrollIntoView({ block: 'start' });
   });
 }
 
@@ -222,65 +256,131 @@ function fallbackBadgeUrl(cert) {
   return `https://static.offsec.com/media/lms/credentials/${slug}_Acclaim_Badge.svg`;
 }
 
-function drawChart() {
-  if (!latest.certificates) return;
-  const cert = document.querySelector('#chart-cert').value || Object.keys(latest.certificates)[0];
+function initializeChart() {
+  const select = document.querySelector('#chart-cert');
+  const range = document.querySelector('#chart-range');
   const svg = document.querySelector('#trend-chart');
-  const values = snapshots.map(snapshot => ({
-    date: snapshot.date,
-    count: (snapshot.certificates || {})[cert] || 0
-  }));
-  const current = values[values.length - 1];
-  setAtLeast(document.querySelector('#chart-current'), numberFormat.format(current?.count || 0), ' 人');
-
-  const width = 900, height = 300, left = 50, right = 16, top = 18, bottom = 34;
-  const maximum = Math.max(...values.map(point => point.count), 1);
-  const scaleTop = Math.ceil(maximum / 10) * 10 || 1;
-  const dayMs = 24 * 60 * 60 * 1000;
-  const toDay = date => {
-    const [year, month, day] = date.split('-').map(Number);
-    return Date.UTC(year, month - 1, day);
-  };
-  const firstDay = toDay(values[0].date);
-  const lastDay = toDay(values.at(-1).date);
-  const dateSpan = Math.max(lastDay - firstDay, 1);
-  const plotWidth = width - left - right;
-  const x = point => left + (values.length < 2 ? plotWidth / 2 : (toDay(point.date) - firstDay) / dateSpan * plotWidth);
-  const y = count => top + (scaleTop - count) / scaleTop * (height - top - bottom);
-
-  let markup = '<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e86c43" stop-opacity=".20"/><stop offset="1" stop-color="#e86c43" stop-opacity="0"/></linearGradient></defs>';
-  for (let step = 0; step <= 4; step += 1) {
-    const count = scaleTop * step / 4;
-    const yPosition = y(count);
-    markup += `<line class="gridline" x1="${left}" x2="${width - right}" y1="${yPosition}" y2="${yPosition}"/>`;
-    markup += `<text class="axis-label" x="${left - 9}" y="${yPosition + 4}" text-anchor="end">${Math.round(count)}</text>`;
+  select.disabled = false;
+  range.disabled = false;
+  for (const control of [select, range]) {
+    control.addEventListener('change', () => {
+      chartDay = null;
+      drawChart();
+    });
   }
-
-  const dateTicks = [];
-  for (let tick = firstDay; tick <= lastDay; tick += 30 * dayMs) dateTicks.push(tick);
-  if (dateTicks.at(-1) !== lastDay) dateTicks.push(lastDay);
-  dateTicks.forEach((tick, index) => {
-    const tickX = left + (values.length < 2 ? plotWidth / 2 : (tick - firstDay) / dateSpan * plotWidth);
-    if (index > 0 && index < dateTicks.length - 1) {
-      markup += `<line class="date-gridline" x1="${tickX}" x2="${tickX}" y1="${top}" y2="${height - bottom}"/>`;
-    }
-    const anchor = index === 0 ? 'start' : index === dateTicks.length - 1 ? 'end' : 'middle';
-    const label = new Date(tick).toISOString().slice(5, 10);
-    markup += `<text class="axis-date-label" x="${tickX}" y="${height - 8}" text-anchor="${anchor}">${label}</text>`;
+  svg.addEventListener('click', event => {
+    const bounds = svg.getBoundingClientRect();
+    const fraction = (event.clientX - bounds.left - chartLayout.left) / chartLayout.plotWidth;
+    inspectChartDay(Math.round(chartLayout.firstDay + fraction * (chartLayout.lastDay - chartLayout.firstDay)));
   });
+  svg.addEventListener('keydown', event => {
+    const targets = {
+      ArrowLeft: chartDay - 1, ArrowRight: chartDay + 1,
+      Home: chartLayout.firstDay, End: chartLayout.lastDay
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    inspectChartDay(targets[event.key]);
+  });
+  new ResizeObserver(drawChart).observe(svg);
+  drawChart();
+}
 
-  if (values.length) {
-    const points = values.map(point => `${x(point)},${y(point.count)}`).join(' ');
-    const area = `${x(values[0])},${height - bottom} ${points} ${x(values.at(-1))},${height - bottom}`;
-    markup += `<polygon class="chart-area" points="${area}"/>`;
-    markup += `<polyline class="chart-line" points="${points}"/>`;
-    const lastIndex = values.length - 1;
-    markup += `<circle class="chart-dot" cx="${x(values[lastIndex])}" cy="${y(values[lastIndex].count)}" r="5"/>`;
+function inspectChartDay(day) {
+  const { firstDay, lastDay, counts, x, y, top, bottom } = chartLayout;
+  chartDay = Math.max(firstDay, Math.min(lastDay, day));
+  const date = new Date(chartDay * dayMs).toISOString().slice(0, 10);
+  const count = counts.get(chartDay);
+  const output = document.querySelector('#chart-current');
+  const label = count === undefined
+    ? `${date} · 無快照`
+    : `${date} · 至少 ${numberFormat.format(count)} 人`;
+  if (output.textContent !== label) output.textContent = label;
+
+  const marker = document.querySelector('#chart-marker');
+  const position = x(chartDay);
+  marker.innerHTML = `<line class="chart-guide" x1="${position}" x2="${position}" y1="${top}" y2="${bottom}"/>`
+    + (count === undefined ? '' : `<circle class="chart-dot" cx="${position}" cy="${y(count)}" r="4"/>`);
+}
+
+function drawChart() {
+  const cert = document.querySelector('#chart-cert').value;
+  const svg = document.querySelector('#trend-chart');
+  const width = svg.clientWidth;
+  const height = svg.clientHeight;
+  if (!width || !height) return;
+  const lastDay = Date.parse(snapshots.at(-1).date) / dayMs;
+  const earliest = Date.parse(snapshots[0].date) / dayMs;
+  const range = Number(document.querySelector('#chart-range :checked').value);
+  const firstDay = range ? Math.max(earliest, lastDay - range + 1) : earliest;
+  const counts = new Map();
+  for (const snapshot of snapshots) {
+    const day = Date.parse(snapshot.date) / dayMs;
+    if (day >= firstDay) counts.set(day, Number(snapshot.certificates?.[cert] || 0));
   }
 
-  svg.innerHTML = markup;
-  document.querySelector('#chart-first').textContent = values[0]?.date || '—';
-  document.querySelector('#chart-latest').textContent = values.at(-1)?.date || '—';
+  const values = [...counts.values()];
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const rawStep = Math.max(1, (maximum - minimum) / 3);
+  const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+  const step = ([1, 2, 5, 10].find(size => size * magnitude >= rawStep)) * magnitude;
+  const lower = Math.max(0, Math.floor((minimum - step / 2) / step) * step);
+  const upper = Math.ceil((maximum + step / 2) / step) * step;
+
+  const left = width < 360 ? 43 : 53;
+  const right = width - 12;
+  const top = 13;
+  const bottom = height - 32;
+  const plotWidth = right - left;
+  const span = lastDay - firstDay;
+  const x = day => left + (span ? (day - firstDay) / span : 0.5) * plotWidth;
+  const y = count => bottom - (count - lower) / (upper - lower) * (bottom - top);
+  chartLayout = { firstDay, lastDay, counts, left, plotWidth, top, bottom, x, y };
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+  let markup = '';
+  for (let count = lower; count <= upper; count += step) {
+    const lineY = y(count);
+    markup += `<line class="gridline" x1="${left}" x2="${right}" y1="${lineY}" y2="${lineY}"/>`
+      + `<text class="axis-label" x="${left - 7}" y="${lineY + 4}" text-anchor="end">${numberFormat.format(count)}</text>`;
+  }
+
+  const tickCount = Math.min(Math.floor(plotWidth / 75), span);
+  for (let index = 0; index <= tickCount; index += 1) {
+    const day = tickCount ? firstDay + Math.round(index * span / tickCount) : firstDay;
+    const date = new Date(day * dayMs).toISOString().slice(5, 10);
+    const anchor = index === 0 ? 'start' : index === tickCount ? 'end' : 'middle';
+    markup += `<text class="axis-date-label" x="${x(day)}" y="${height - 7}" text-anchor="${anchor}">${date}</text>`;
+  }
+
+  let lastObservedDay = firstDay - 1;
+  let segment = [];
+  const segments = [];
+  for (const [day, count] of counts) {
+    if (day - lastObservedDay > 1) {
+      if (segment.length) segments.push(segment);
+      segment = [];
+      const gapStart = lastObservedDay + 1;
+      const startX = Math.max(left, x(gapStart - 0.5));
+      const endX = x(day - 0.5);
+      markup += `<rect class="chart-gap" x="${startX}" y="${top}" width="${endX - startX}" height="${bottom - top}"/>`;
+    }
+    segment.push([x(day), y(count)]);
+    lastObservedDay = day;
+  }
+  segments.push(segment);
+  for (const points of segments) {
+    if (points.length === 1) {
+      const [[pointX, pointY]] = points;
+      markup += `<circle class="chart-point" cx="${pointX}" cy="${pointY}" r="3"/>`;
+    } else {
+      markup += `<polyline class="chart-line" points="${points.map(point => point.join(',')).join(' ')}"/>`;
+    }
+  }
+
+  svg.innerHTML = markup + '<g id="chart-marker" aria-hidden="true"></g>';
+  inspectChartDay(chartDay ?? lastDay);
 }
 
 init();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-render the latest global snapshot into global.html for crawlers."""
+"""Pre-render the latest global snapshot into the homepage for crawlers."""
 import argparse
 import html
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "global-snapshots.json"
 COUNTRIES_FILE = ROOT / "assets" / "world-countries.geojson"
-TEMPLATE = ROOT / "global.html"
+TEMPLATE = ROOT / "index.html"
 
 
 def country_names():
@@ -43,7 +43,7 @@ def render_country_ranking(countries, names):
 def render_certificates(counts, badges):
     certs = sorted(counts, key=lambda name: (-counts[name], name))
     cards = []
-    for index, cert in enumerate(certs, start=1):
+    for cert in certs:
         name = html.escape(cert)
         image_url = badges.get(cert, "")
         image = (
@@ -53,8 +53,9 @@ def render_certificates(counts, badges):
         cards.append(
             f'<article class="cert-card"><div class="badge-frame">{image}'
             f'<span class="badge-fallback">{html.escape(cert[:1])}</span></div>'
-            f'<div class="cert-info"><span class="cert-kicker">GLOBAL CERTIFICATE {index:02}</span>'
-            f'<h3>{name}</h3><div class="cert-count"><strong>{counts[cert]:,}</strong><span>holders</span></div></div></article>'
+            f'<div class="cert-info"><h3><a class="cert-action" href="#world-title" '
+            f'data-certificate="{name}" aria-label="Show {name} on the globe">{name}</a></h3>'
+            f'<div class="cert-count"><strong>{counts[cert]:,}</strong><span>holders</span></div></div></article>'
         )
     return certs, "".join(cards)
 
@@ -84,8 +85,8 @@ def render(output_path):
             f'<meta property="og:description" content="{html.escape(description, quote=True)}">',
         '<strong id="global-snapshot-date">—</strong>':
             f'<strong id="global-snapshot-date">{html.escape(latest["date"])}</strong>',
-        '<span id="global-snapshot-count">Loading history…</span>':
-            f'<span id="global-snapshot-count">{len(snapshots):,} daily global snapshots</span>',
+        '<span class="stamp-caption" id="global-snapshot-count">Loading history…</span>':
+            f'<span class="stamp-caption" id="global-snapshot-count">{len(snapshots):,} daily global snapshots</span>',
         '<strong id="global-total-count">—</strong>':
             f'<strong id="global-total-count">{latest.get("total_accounts", 0):,}</strong>',
         '<span id="global-account-reconciliation"></span>':
@@ -120,7 +121,7 @@ def render(output_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True, help="Path to the rendered global.html")
+    parser.add_argument("--output", type=Path, required=True, help="Path to the rendered index.html")
     args = parser.parse_args()
     render(args.output)
 
