@@ -23,7 +23,7 @@
 
 .world-controls {
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:10px 12px;
   align-items:end;
   margin-bottom:13px;
@@ -36,11 +36,54 @@
 .world-controls input,.world-controls select { min-height:44px; width:100%; font-size:14px; }
 .world-controls select { background-color:var(--white); border-color:#a6aea4; font-family:var(--sans); }
 .world-controls select:disabled { opacity:.7; }
-#country-search-status { grid-column:1 / -1; margin:0; color:#56666a; font-size:13px; }
+.country-search-group { position:relative; min-width:0; }
+.country-search-field { position:relative; }
+.country-search-field input { padding-right:48px; }
+#clear-country {
+  position:absolute;
+  top:0;
+  right:0;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:3px;
+  background:none;
+  color:var(--ink-soft);
+  font-size:20px;
+  cursor:pointer;
+}
+.country-suggestions {
+  position:absolute;
+  z-index:4;
+  top:calc(100% + 5px);
+  inset-inline:0;
+  border:1px solid #a6aea4;
+  border-radius:4px;
+  background:var(--white);
+  box-shadow:0 8px 18px #182d3226;
+}
+#country-options {
+  max-height:min(264px,45vh);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+#country-options [role="option"] {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 11px;
+  font-size:14px;
+  cursor:pointer;
+}
+#country-options [role="option"]:hover,
+#country-options [aria-selected="true"] { background:#e6eee3; }
+#country-search-status { margin:0; padding:8px 11px; color:#56666a; font-size:13px; }
 #country-search-status:empty { display:none; }
 @media(max-width:700px) {
-  .world-controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-  .country-search-group { grid-column:1 / -1; }
+  .world-controls { grid-template-columns:minmax(0,1fr); }
   .world-controls input,.world-controls select { font-size:16px; }
   .global-page .language-control select { min-height:44px; font-size:12px; }
 }

@@ -24,7 +24,7 @@
   <meta name="twitter:image:alt" content="台灣 OffSec 證照觀察：每日追蹤公開證照與持有人數">
   <title>台灣 OffSec 證照統計與排行榜</title>
   <script id="seo-schema" type="application/ld+json">{}</script>
-  <link rel="stylesheet" href="style.css?v=dashboard-controls">
+  <link rel="stylesheet" href="style.css?v=taiwan-users">
 </head>
 <body>
   <header class="topbar">
@@ -44,7 +44,7 @@
         <p class="eyebrow">台灣社群 · 公開排行榜資料</p>
         <h1>台灣 OffSec<br><span>證照觀察</span></h1>
         <p class="hero-lede">看看台灣 OffSec 帳號公開了哪些證照，還有持有人數如何隨時間變化。</p>
-        <div class="hero-actions"><a class="hero-action" href="#trend-title">看趨勢 ↓</a><a href="#cert-title">找證照 ↓</a></div>
+        <div class="hero-actions"><a class="hero-action" href="#trend-title">看趨勢 ↓</a><a href="#cert-title">找證照 ↓</a><a href="#user-directory-title">查使用者 ↓</a></div>
       </div>
       <aside class="hero-stamp" aria-label="資料更新資訊">
         <span class="stamp-label">最新資料</span>
@@ -69,7 +69,7 @@
     <section class="trend-section" aria-labelledby="trend-title">
       <div class="section-intro">
         <div><p class="eyebrow">每日快照</p><h2 id="trend-title">持有人數趨勢</h2></div>
-        <p id="chart-help">點選圖表或用左右方向鍵查看每日數值。缺少快照的日期會以淡色區間標示。</p>
+        <p id="chart-help">點選圖表或用左右方向鍵查看每日快照。</p>
       </div>
       <div class="trend-card">
         <div class="trend-toolbar">
@@ -88,7 +88,7 @@
 
     <section class="podium-section" aria-labelledby="podium-title">
       <div class="section-intro">
-        <div><p class="eyebrow">持證照數排行</p><h2 id="podium-title">誰擁有最多證照？</h2></div>
+        <h2 id="podium-title">證照排行</h2>
         <p>依持有證照張數排序；張數相同時依 OffSec 排行榜分數排序。</p>
       </div>
       <div id="podium" class="podium" aria-live="polite"></div>
@@ -107,6 +107,29 @@
       <div id="cert-grid" class="cert-grid" aria-live="polite"></div>
     </section>
 
+    <section class="user-directory" aria-labelledby="user-directory-title">
+      <div class="section-intro">
+        <h2 id="user-directory-title" tabindex="-1">使用者查詢</h2>
+        <p>資料來自 OffSec 台灣公開排行榜<span id="user-directory-date"></span>。</p>
+      </div>
+      <div class="user-directory-card">
+        <div class="user-directory-controls">
+          <div>
+            <label for="user-search">使用者 ID 或名稱</label>
+            <input id="user-search" type="search" autocomplete="off" placeholder="例如 123456" aria-controls="user-results" disabled>
+          </div>
+          <div>
+            <label for="user-certificate">篩選證照</label>
+            <select id="user-certificate" aria-controls="user-results" disabled><option value="">不限證照</option></select>
+          </div>
+          <a id="user-cert-trend" href="#trend-title" hidden>查看證照趨勢 ↑</a>
+        </div>
+        <p id="user-results-status" role="status">載入使用者資料…</p>
+        <ul id="user-results" class="user-results"></ul>
+        <button id="user-results-more" type="button" hidden>顯示更多帳號</button>
+      </div>
+    </section>
+
     <section class="data-note" aria-label="資料說明">
       <div class="note-mark">i</div>
       <div><h2>資料怎麼統計</h2><p>數字來自 OffSec Portal 公開排行榜 API，顯示「至少」是因為排行榜資料可能不完整或變動。證照人數以排行榜帳號為計數單位，同一帳號在同一證照只計一次；網站以「人」呈現，並非 OffSec 官方去重後的個人名冊。同一帳號可同時擁有多張證照。帳號狀態、國家設定或 API 變動都可能影響結果。</p>
@@ -115,6 +138,6 @@
   </main>
 
   <footer><a class="footer-brand" href="./">OFFSEC / TAIWAN</a><span>公開資料每日觀察 <i>·</i> 時間採台北時區</span></footer>
-  <script src="app.js?v=dashboard-controls" defer></script>
+  <script src="app.js?v=taiwan-users" defer></script>
 </body>
 </html>

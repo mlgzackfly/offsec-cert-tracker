@@ -22,6 +22,7 @@ Historical data collection began on **2026-09-29**. The chart will grow as new s
 - View Taiwan account totals, accounts with at least one certificate, certificate counts, and holder trends.
 - Browse public certificate badges and holder counts.
 - See a podium of the three Taiwan leaderboard accounts listing the most certificates.
+- Search public Taiwan leaderboard accounts by ID or username. Select a certificate to see the accounts that list it.
 - Switch the global page between English, Traditional Chinese, and Japanese.
 - Preselect a country from the visitor's IP address on the global page. The lookup uses ipapi.co, which receives the visitor's public IP; a manual selection is never overwritten.
 - Store daily snapshots in Taipei time. Rerunning a workflow on the same day updates that day's snapshot instead of creating a duplicate date.
@@ -30,6 +31,8 @@ Historical data collection began on **2026-09-29**. The chart will grow as new s
 ## Data Storage
 
 `data/snapshots.json` stores Taiwan history. `data/global-snapshots.json` stores global and country-level aggregate history; it does not store account-level records. The scheduled GitHub Actions workflow updates both files, regenerates `assets/certificate-trends.svg` from Taiwan history, and commits the results. GitHub Pages then deploys the Taiwan and global pages.
+
+`data/taiwan-users.json` serves the Taiwan directory and is replaced on refresh. Each entry contains the public leaderboard ID, username, and certificate names.
 
 The first snapshot was collected on **2026-09-29 (Taipei time)**. Each successful run adds or updates the snapshot for that date.
 
@@ -77,6 +80,7 @@ python3 scripts/update_global_data.py
 │   ├── daily-update.yml          # Fetches data and commits daily snapshots
 │   └── pages.yml                 # Deploys the GitHub Pages site
 ├── data/snapshots.json           # Taiwan history
+├── data/taiwan-users.json        # Current public Taiwan leaderboard directory
 ├── data/global-snapshots.json    # Global and country aggregate history
 ├── assets/certificate-trends.svg # Daily trend chart embedded above
 ├── scripts/update_data.py        # Taiwan API collection and aggregation

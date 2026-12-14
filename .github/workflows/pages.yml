@@ -37,7 +37,7 @@ jobs:
           cp global.html _site/
           cp style.css global.css app.js global.js _site/
           cp -R assets _site/assets
-          cp data/snapshots.json data/global-snapshots.json _site/data/
+          cp data/snapshots.json data/global-snapshots.json data/taiwan-users.json _site/data/
           cp google4d70fe6121c24cdc.html _site/
           touch _site/.nojekyll
       - name: Upload site

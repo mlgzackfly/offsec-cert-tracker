@@ -23,10 +23,10 @@
   <meta name="twitter:image" content="https://offsec.mlgzackfly.tw/assets/offsec-logo.png">
   <meta name="twitter:image:alt" content="OffSec — The Path to a Secure Future">
   <title>OffSec Global Certificate Map and Statistics</title>
-  <link rel="stylesheet" href="style.css?v=dashboard-controls">
-  <link rel="stylesheet" href="global.css?v=dashboard-controls">
+  <link rel="stylesheet" href="style.css?v=continuous-trend">
+  <link rel="stylesheet" href="global.css?v=country-picker">
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
-  <script src="global.js?v=dashboard-controls" defer></script>
+  <script src="global.js?v=country-picker" defer></script>
 </head>
 <body class="global-page">
   <header class="topbar">
@@ -79,14 +79,15 @@
       </div>
       <div class="world-controls">
         <div class="country-search-group">
-          <label for="country-search" data-i18n="countrySearchLabel">Search by country name or code</label>
-          <input type="search" id="country-search" placeholder="e.g. Taiwan or TW" aria-controls="country-selector" disabled>
-        </div>
-        <div>
-          <label for="country-selector" data-i18n="countryPickerLabel">Choose a country or region</label>
-          <select id="country-selector" disabled>
-            <option value="" data-i18n="countryPickerPlaceholder">Choose a country or region…</option>
-          </select>
+          <label for="country-search" data-i18n="countryPickerLabel">Find a country or region</label>
+          <div class="country-search-field">
+            <input type="text" id="country-search" role="combobox" aria-autocomplete="list" aria-controls="country-options" aria-expanded="false" placeholder="e.g. Taiwan or TW" autocomplete="off" spellcheck="false" disabled>
+            <button id="clear-country" type="button" aria-label="Clear country selection" data-i18n-aria="clearCountry" hidden>×</button>
+          </div>
+          <div id="country-suggestions" class="country-suggestions" hidden>
+            <ul id="country-options" role="listbox" aria-label="Matching countries or regions" data-i18n-aria="countryOptions"></ul>
+            <p id="country-search-status" role="status"></p>
+          </div>
         </div>
         <div>
           <label for="map-metric" data-i18n="globeMetric">Show on globe</label>
@@ -95,7 +96,6 @@
               <option value="accounts" data-i18n="mapAccountsTotal">Account total</option>
           </select>
         </div>
-        <p id="country-search-status" role="status"></p>
       </div>
       <div class="world-dashboard">
         <article class="world-map-card">

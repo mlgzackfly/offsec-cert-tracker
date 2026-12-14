@@ -16,6 +16,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "snapshots.json"
+DIRECTORY_FILE = ROOT / "data" / "taiwan-users.json"
 CHART_FILE = ROOT / "assets" / "certificate-trends.svg"
 
 
@@ -45,6 +46,7 @@ def main():
     cert_badges = {}
     credentialed_accounts = 0
     holders = []
+    directory = []
     for row in rows:
         certs = set()
         for item in row.get("credentials") or []:
@@ -55,6 +57,15 @@ def main():
             image_url = item.get("image")
             if image_url and short_name not in cert_badges:
                 cert_badges[short_name] = image_url
+        account_id = row.get("userId")
+        username = row.get("username") or ""
+        certificate_names = sorted(certs)
+        if account_id is not None or username:
+            directory.append({
+                "id": str(account_id) if account_id is not None else "",
+                "username": username,
+                "certificates": certificate_names,
+            })
         if certs:
             credentialed_accounts += 1
             cert_counts.update(certs)
@@ -65,7 +76,7 @@ def main():
                 "username": row.get("username") or f"User {row.get('userId', '')}",
                 "profile_image": profile_image,
                 "certificate_count": len(certs),
-                "certificates": sorted(certs),
+                "certificates": certificate_names,
                 "score": float(row.get("score") or 0),
             })
 
@@ -108,6 +119,11 @@ def main():
     history["timezone"] = "Asia/Taipei"
     history["snapshots"] = snapshots
     DATA_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    directory.sort(key=lambda account: (account["id"], account["username"]))
+    DIRECTORY_FILE.write_text(
+        json.dumps({"date": snapshot["date"], "users": directory}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     write_trend_chart(history)
     print(
         f"Saved {snapshot['date']}: {snapshot['total_accounts']} accounts, "

@@ -1,9 +1,13 @@
 const numberFormat = new Intl.NumberFormat('zh-TW');
 const dayMs = 24 * 60 * 60 * 1000;
+const usersPerPage = 20;
 let snapshots = [];
 let latest = {};
 let chartDay = null;
 let chartLayout = null;
+let directoryUsers = null;
+let matchingUsers = [];
+let shownUsers = 0;
 
 function setAtLeast(element, value, unit = '') {
   const prefix = document.createElement('span');
@@ -45,10 +49,11 @@ function render() {
 
   const select = document.querySelector('#chart-cert');
   select.replaceChildren(...certs.map(cert => new Option(cert, cert)));
-  renderPodium(latest.top_holders || []);
+  renderPodium(latest.top_holders || [], certificateBadges);
   renderCertificateCards(certs, certificateBadges, snapshots.at(-2));
   if (certs.length) initializeChart();
   initializeCertificateSearch();
+  initializeUserDirectory(certs);
 }
 
 function formatDelta(value) {
@@ -95,6 +100,8 @@ function makeBadge(cert, url, className = 'badge-frame') {
   const fallback = document.createElement('span');
   fallback.className = 'badge-fallback';
   fallback.textContent = cert.slice(0, 1);
+  fallback.setAttribute('role', 'img');
+  fallback.setAttribute('aria-label', image.alt);
   image.addEventListener('error', () => {
     image.hidden = true;
     fallback.style.display = 'grid';
@@ -128,7 +135,7 @@ function makeAvatar(holder) {
   return frame;
 }
 
-function renderPodium(holders) {
+function renderPodium(holders, badges) {
   const podium = document.querySelector('#podium');
   podium.replaceChildren();
   const displayOrder = [holders[1], holders[0], holders[2]].filter(Boolean);
@@ -159,10 +166,11 @@ function renderPodium(holders) {
     const credentials = document.createElement('div');
     credentials.className = 'holder-certs';
     (holder.certificates || []).forEach(cert => {
-      const tag = document.createElement('span');
-      tag.className = 'holder-cert';
-      tag.textContent = cert;
-      credentials.append(tag);
+      const link = makeCertificateHolderLink(cert);
+      const badge = makeBadge(cert, badges[cert], 'holder-badge');
+      badge.title = cert;
+      link.append(badge);
+      credentials.append(link);
     });
     info.append(title, count, credentials);
 
@@ -187,12 +195,9 @@ function renderCertificateCards(certs, badges, previous) {
     const info = document.createElement('div');
     info.className = 'cert-info';
     const title = document.createElement('h3');
-    const action = document.createElement('a');
+    const action = makeCertificateHolderLink(cert);
     action.className = 'cert-action';
-    action.href = '#trend-title';
-    action.dataset.certificate = cert;
     action.textContent = cert;
-    action.setAttribute('aria-label', `查看 ${cert} 趨勢`);
     title.append(action);
     const count = document.createElement('div');
     count.className = 'cert-count';
@@ -219,6 +224,14 @@ function renderCertificateCards(certs, badges, previous) {
   });
 }
 
+function makeCertificateHolderLink(cert) {
+  const link = document.createElement('a');
+  link.href = '#user-directory-title';
+  link.dataset.certificate = cert;
+  link.setAttribute('aria-label', `查看 ${cert} 持有者`);
+  return link;
+}
+
 function initializeCertificateSearch() {
   const search = document.querySelector('#cert-search');
   const grid = document.querySelector('#cert-grid');
@@ -234,17 +247,111 @@ function initializeCertificateSearch() {
     }
     status.textContent = !query ? '' : matches ? `找到 ${matches} 種證照` : '找不到符合的證照';
   });
-  grid.addEventListener('click', event => {
-    const action = event.target.closest('.cert-action');
+}
+
+async function initializeUserDirectory(catalogCertificates) {
+  const search = document.querySelector('#user-search');
+  const filter = document.querySelector('#user-certificate');
+  const trendLink = document.querySelector('#user-cert-trend');
+  const heading = document.querySelector('#user-directory-title');
+  search.addEventListener('input', filterUserDirectory);
+  filter.addEventListener('change', filterUserDirectory);
+  trendLink.addEventListener('click', () => selectChartCertificate(filter.value));
+  document.querySelector('#user-results-more').addEventListener('click', appendMatchingUsers);
+  document.querySelector('main').addEventListener('click', event => {
+    const action = event.target.closest('a[data-certificate]');
     if (!action || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const select = document.querySelector('#chart-cert');
-    select.value = action.dataset.certificate;
-    chartDay = null;
-    drawChart();
-    select.focus({ preventScroll: true });
-    document.querySelector('#trend-title').scrollIntoView({ block: 'start' });
+    const cert = action.dataset.certificate;
+    if (![...filter.options].some(option => option.value === cert)) filter.add(new Option(cert, cert));
+    filter.value = cert;
+    search.value = '';
+    filterUserDirectory();
+    selectChartCertificate(cert);
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
   });
+  try {
+    const response = await fetch('./data/taiwan-users.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const directory = await response.json();
+    const collator = new Intl.Collator('zh-TW', { numeric: true, sensitivity: 'base' });
+    directoryUsers = directory.users.map(user => ({ ...user, searchName: normalizeUserQuery(user.username) }))
+      .sort((a, b) => collator.compare(a.username || a.id, b.username || b.id) || collator.compare(a.id, b.id));
+    const selected = filter.value;
+    const certificates = new Set([...catalogCertificates, ...directoryUsers.flatMap(user => user.certificates)]);
+    if (selected) certificates.add(selected);
+    for (const option of [...filter.options].slice(1)) option.remove();
+    for (const cert of [...certificates].sort(collator.compare)) filter.add(new Option(cert, cert));
+    filter.value = selected;
+    document.querySelector('#user-directory-date').textContent = `，更新於 ${directory.date}`;
+    search.disabled = false;
+    filter.disabled = false;
+    filterUserDirectory();
+  } catch (_) {
+    document.querySelector('#user-results-status').textContent = '目前無法載入使用者資料。';
+  }
+}
+
+function normalizeUserQuery(value) {
+  return value.trim().normalize('NFKC').toLowerCase();
+}
+
+function selectChartCertificate(cert) {
+  const select = document.querySelector('#chart-cert');
+  if (select.value === cert || ![...select.options].some(option => option.value === cert)) return;
+  select.value = cert;
+  chartDay = null;
+  drawChart();
+}
+
+function filterUserDirectory() {
+  const cert = document.querySelector('#user-certificate').value;
+  const chartOptions = document.querySelector('#chart-cert').options;
+  document.querySelector('#user-cert-trend').hidden = !cert || ![...chartOptions].some(option => option.value === cert);
+  if (directoryUsers === null) return;
+  const query = normalizeUserQuery(document.querySelector('#user-search').value);
+  document.querySelector('#user-results').replaceChildren();
+  shownUsers = 0;
+  matchingUsers = query || cert ? directoryUsers.filter(user => (
+    (!query || user.id.toLowerCase() === query || user.searchName.includes(query)) &&
+    (!cert || user.certificates.includes(cert))
+  )) : [];
+  if (query) matchingUsers.sort((a, b) => Number(b.id.toLowerCase() === query) - Number(a.id.toLowerCase() === query));
+  appendMatchingUsers();
+}
+
+function appendMatchingUsers() {
+  const results = document.querySelector('#user-results');
+  const end = Math.min(shownUsers + usersPerPage, matchingUsers.length);
+  for (const user of matchingUsers.slice(shownUsers, end)) {
+    const row = document.createElement('li');
+    const identity = document.createElement('div');
+    const name = document.createElement('strong');
+    name.textContent = user.username || 'OffSec 使用者';
+    identity.append(name);
+    if (user.id) {
+      const id = document.createElement('small');
+      id.textContent = `ID ${user.id}`;
+      identity.append(id);
+    }
+    const certs = document.createElement('p');
+    certs.textContent = user.certificates.join(' · ') || '未列出公開證照';
+    row.append(identity, certs);
+    results.append(row);
+  }
+  shownUsers = end;
+  document.querySelector('#user-results-more').hidden = shownUsers >= matchingUsers.length;
+  const status = document.querySelector('#user-results-status');
+  const hasFilter = document.querySelector('#user-search').value.trim() || document.querySelector('#user-certificate').value;
+  if (!hasFilter) status.textContent = '輸入使用者 ID、名稱，或選擇證照。';
+  else if (!matchingUsers.length) status.textContent = '找不到符合條件的帳號。';
+  else {
+    const total = numberFormat.format(matchingUsers.length);
+    status.textContent = shownUsers < matchingUsers.length
+      ? `找到 ${total} 個帳號，已顯示 ${numberFormat.format(shownUsers)} 個。`
+      : `找到 ${total} 個帳號。`;
+  }
 }
 
 function fallbackBadgeUrl(cert) {
@@ -354,29 +461,19 @@ function drawChart() {
     markup += `<text class="axis-date-label" x="${x(day)}" y="${height - 7}" text-anchor="${anchor}">${date}</text>`;
   }
 
-  let lastObservedDay = firstDay - 1;
-  let segment = [];
-  const segments = [];
-  for (const [day, count] of counts) {
-    if (day - lastObservedDay > 1) {
-      if (segment.length) segments.push(segment);
-      segment = [];
-      const gapStart = lastObservedDay + 1;
-      const startX = Math.max(left, x(gapStart - 0.5));
-      const endX = x(day - 0.5);
-      markup += `<rect class="chart-gap" x="${startX}" y="${top}" width="${endX - startX}" height="${bottom - top}"/>`;
+  const points = Array.from(counts, ([day, count]) => [x(day), y(count)]);
+  const [[firstX, firstY]] = points;
+  if (points.length === 1) {
+    markup += `<circle class="chart-point" cx="${firstX}" cy="${firstY}" r="3"/>`;
+  } else {
+    const path = [`M ${firstX} ${firstY}`];
+    for (let index = 1; index < points.length; index += 1) {
+      const [previousX, previousY] = points[index - 1];
+      const [pointX, pointY] = points[index];
+      const middleX = (previousX + pointX) / 2;
+      path.push(`C ${middleX} ${previousY} ${middleX} ${pointY} ${pointX} ${pointY}`);
     }
-    segment.push([x(day), y(count)]);
-    lastObservedDay = day;
-  }
-  segments.push(segment);
-  for (const points of segments) {
-    if (points.length === 1) {
-      const [[pointX, pointY]] = points;
-      markup += `<circle class="chart-point" cx="${pointX}" cy="${pointY}" r="3"/>`;
-    } else {
-      markup += `<polyline class="chart-line" points="${points.map(point => point.join(',')).join(' ')}"/>`;
-    }
+    markup += `<path class="chart-line" d="${path.join(' ')}"/>`;
   }
 
   svg.innerHTML = markup + '<g id="chart-marker" aria-hidden="true"></g>';

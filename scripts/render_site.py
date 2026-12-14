@@ -13,7 +13,22 @@ HISTORY_FILE = ROOT / "data" / "snapshots.json"
 GLOBAL_HISTORY_FILE = ROOT / "data" / "global-snapshots.json"
 
 
-def render_podium(holders):
+def render_badge(cert, image_url, class_name="badge-frame", show_title=False):
+    safe_cert = html.escape(cert)
+    title = f' title="{safe_cert}"' if show_title else ""
+    image = (
+        f'<img src="{html.escape(image_url, quote=True)}" alt="{safe_cert} Badge" loading="lazy">'
+        if image_url.startswith("https://") else ""
+    )
+    fallback_style = "" if image else ' style="display:grid"'
+    return (
+        f'<div class="{class_name}"{title}>{image}'
+        f'<span class="badge-fallback" role="img" aria-label="{safe_cert} Badge"{fallback_style}>'
+        f'{html.escape(cert[:1])}</span></div>'
+    )
+
+
+def render_podium(holders, badges):
     display_order = [holders[1], holders[0], holders[2]] if len(holders) >= 3 else holders
     cards = []
     for fallback_rank, holder in enumerate(display_order, start=1):
@@ -26,8 +41,9 @@ def render_podium(holders):
         )
         fallback = html.escape((holder.get("username") or "OS")[:2].upper())
         fallback_style = "" if avatar else ' style="display:grid"'
-        credential_tags = "".join(
-            f'<span class="holder-cert">{html.escape(cert)}</span>'
+        credential_badges = "".join(
+            f'<a href="#user-directory-title" data-certificate="{html.escape(cert)}" aria-label="查看 {html.escape(cert)} 持有者">'
+            f'{render_badge(cert, badges.get(cert, ""), "holder-badge", show_title=True)}</a>'
             for cert in holder.get("certificates", [])
         )
         labels = {1: "冠軍", 2: "亞軍", 3: "季軍"}
@@ -37,7 +53,7 @@ def render_podium(holders):
             f'<div class="avatar-frame">{avatar}<span class="avatar-fallback"{fallback_style}>{fallback}</span></div>'
             f'<div class="podium-info"><h3>{username}</h3>'
             f'<div class="podium-count"><strong>{holder.get("certificate_count", 0)}</strong><span>張證照</span></div>'
-            f'<div class="holder-certs">{credential_tags}</div></div>'
+            f'<div class="holder-certs">{credential_badges}</div></div>'
             f'<div class="podium-step">NO. 0{rank}</div></article>'
         )
     return "".join(cards)
@@ -48,11 +64,7 @@ def render_certificates(counts, badges, previous, current_date):
     cards = []
     for cert in certs:
         safe_cert = html.escape(cert)
-        image_url = badges.get(cert, "")
-        image = (
-            f'<img src="{html.escape(image_url, quote=True)}" alt="{safe_cert} Badge" loading="lazy">'
-            if image_url.startswith("https://") else ""
-        )
+        badge = render_badge(cert, badges.get(cert, ""))
         delta_markup = ""
         if previous:
             before = previous.get("certificates", {}).get(cert, 0)
@@ -65,10 +77,9 @@ def render_certificates(counts, badges, previous, current_date):
                     f'{marker}</span>'
                 )
         cards.append(
-            f'<article class="cert-card"><div class="badge-frame">{image}'
-            f'<span class="badge-fallback">{html.escape(cert[:1])}</span></div>'
-            f'<div class="cert-info"><h3><a class="cert-action" href="#trend-title" '
-            f'data-certificate="{safe_cert}" aria-label="查看 {safe_cert} 趨勢">{safe_cert}</a></h3>'
+            f'<article class="cert-card">{badge}'
+            f'<div class="cert-info"><h3><a class="cert-action" href="#user-directory-title" '
+            f'data-certificate="{safe_cert}" aria-label="查看 {safe_cert} 持有者">{safe_cert}</a></h3>'
             f'<div class="cert-count"><strong>{counts[cert]:,}</strong><span>人</span>{delta_markup}</div></div></article>'
         )
     return certs, "".join(cards)
@@ -130,7 +141,7 @@ def render(history, output_path):
         '<span id="cert-compare-period">較前一日</span>':
             f'<span id="cert-compare-period">{html.escape(compare_period)}</span>',
         '<div id="podium" class="podium" aria-live="polite"></div>':
-            f'<div id="podium" class="podium" aria-live="polite">{render_podium(latest.get("top_holders", []))}</div>',
+            f'<div id="podium" class="podium" aria-live="polite">{render_podium(latest.get("top_holders", []), badges)}</div>',
         '<div id="cert-grid" class="cert-grid" aria-live="polite"></div>':
             f'<div id="cert-grid" class="cert-grid" aria-live="polite">{certificate_cards}</div>',
     }

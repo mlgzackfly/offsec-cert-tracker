@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots.json data/global-snapshots.json assets/certificate-trends.svg
+          git add data/snapshots.json data/global-snapshots.json data/taiwan-users.json assets/certificate-trends.svg
           git diff --cached --quiet || git commit -m "Update Taiwan and global certificate snapshots"
           git push
