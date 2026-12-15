@@ -57,12 +57,10 @@ def main():
             image_url = item.get("image")
             if image_url and short_name not in cert_badges:
                 cert_badges[short_name] = image_url
-        account_id = row.get("userId")
         username = row.get("username") or ""
         certificate_names = sorted(certs)
-        if account_id is not None or username:
+        if username:
             directory.append({
-                "id": str(account_id) if account_id is not None else "",
                 "username": username,
                 "certificates": certificate_names,
             })
@@ -73,7 +71,7 @@ def main():
             if not profile_image.startswith("https://"):
                 profile_image = ""
             holders.append({
-                "username": row.get("username") or f"User {row.get('userId', '')}",
+                "username": username or "OffSec 使用者",
                 "profile_image": profile_image,
                 "certificate_count": len(certs),
                 "certificates": certificate_names,
@@ -119,7 +117,7 @@ def main():
     history["timezone"] = "Asia/Taipei"
     history["snapshots"] = snapshots
     DATA_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    directory.sort(key=lambda account: (account["id"], account["username"]))
+    directory.sort(key=lambda account: (account["username"], account["certificates"]))
     DIRECTORY_FILE.write_text(
         json.dumps({"date": snapshot["date"], "users": directory}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

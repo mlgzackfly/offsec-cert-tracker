@@ -1,5 +1,10 @@
 const translations = {
   en: {
+    jumpToCharts: 'View charts ↓', globalCharts: 'Global charts', globalTrendTitle: 'Global history',
+    globalTrendHelp: 'Uses the globe’s selected metric. Tap the chart or use the arrow keys to inspect a date.',
+    trendRange: 'Date range', trend30: '30 days', trend90: '90 days', trendAll: 'All', noSnapshot: 'No snapshot',
+    globalCoverageTitle: 'Certificate adoption by country',
+    globalCoverageHelp: 'Share of accounts with at least one certificate in the eight countries or regions with the most leaderboard accounts.',
     jumpToCountries: 'Find a country ↓', jumpToCertificates: 'Find a certificate ↓',
     countrySearchPlaceholder: 'e.g. Taiwan or TW', countryOptions: 'Matching countries or regions', clearCountry: 'Clear country selection',
     countrySearchMore: (visible, total) => `Showing ${visible} of ${total}. Type a name or code to narrow your search.`, noCountryMatches: 'No matching countries or regions',
@@ -12,13 +17,13 @@ const translations = {
     heroLede: 'Explore public OffSec certificate counts by country.',
     latestSnapshot: 'Latest data', loadingHistory: 'Loading history…',
     atLeast: 'At least', snapshots: n => `${n} daily global snapshots`, metricsLabel: 'OffSec global leaderboard statistics',
-    totalAccounts: 'Global leaderboard accounts', accountsCaption: 'Unique accounts', reported: n => `(API reports ${n})`,
+    totalAccounts: 'Global leaderboard accounts',
     credentialedAccounts: 'Accounts with at least one certificate',
     countriesWithAccounts: 'Countries / regions with accounts', unknownCountryCaption: 'accounts without a country',
     certificateTypes: 'Public certificate types', worldTitle: 'Where are certificate holders?',
     worldDescription: 'Country colors show the selected total. Select a country or ranking entry for details.',
-    globeMetric: 'Show on globe', globeMetricAria: 'Choose a statistic to show on the globe', credentialedAccountsShort: 'With at least one certificate', allAccounts: 'Leaderboard accounts',
-    mapCertificatesTotal: 'Certificate total', mapAccountsTotal: 'Account total', mapCertificateLabel: 'By certificate',
+    globeMetric: 'Certificate', metricOptions: 'Certificate options', noMetricMatches: 'No matching options', credentialedAccountsShort: 'With at least one certificate', allAccounts: 'Leaderboard accounts',
+    mapCertificatesTotal: 'Certificate total', mapAccountsTotal: 'Account total',
     globeHelp: 'Drag to rotate · Scroll to zoom', globeAria: 'Interactive globe colored by public OffSec account and certificate counts',
     loadingGlobe: 'Loading globe and country statistics…', globeReady: 'Globe ready · Drag to rotate, scroll to zoom, select a country for details',
     fewer: 'Fewer', more: 'More', countryData: 'Country details', globalRankLabel: 'Global rank', rankMetricCertificates: 'by certificate total', rankMetricAccounts: 'by account total', rankMetricSpecific: certificate => `by ${certificate} holders`, tooltipCertificateSpecific: certificate => `${certificate} holders`, notRanked: 'Not ranked', countryPickerLabel: 'Find a country or region', ipLookupPrefix: 'For IP-based country selection, this page queries', ipLookupSuffix: '; the service receives your public IP.', ipDetecting: 'Detecting country from IP…', ipSelected: country => `Country preselected: ${country}.`, ipManual: 'Country selected manually.', ipFailed: 'Could not detect your country. Use the country search to choose one.', countryPrompt: 'Select a country on the globe or choose one from the ranking.',
@@ -35,6 +40,11 @@ const translations = {
     fetchError: 'Data could not be loaded', globeError: e => `Could not load the interactive globe: ${e}. Country rankings are still available.`
   },
   'zh-Hant': {
+    jumpToCharts: '看圖表 ↓', globalCharts: '全球圖表', globalTrendTitle: '全球趨勢',
+    globalTrendHelp: '與地球儀的統計選項同步。點選圖表或用左右方向鍵查看每日快照。',
+    trendRange: '趨勢期間', trend30: '30 天', trend90: '90 天', trendAll: '全部', noSnapshot: '無快照',
+    globalCoverageTitle: '各國持證比例',
+    globalCoverageHelp: '比較排行榜帳號數最多的八個國家或地區，有至少一張公開證照的帳號占比。',
     jumpToCountries: '查國家 ↓', jumpToCertificates: '找證照 ↓',
     countrySearchPlaceholder: '例如台灣或 TW', countryOptions: '符合的國家或地區', clearCountry: '清除國家選擇',
     countrySearchMore: (visible, total) => `共 ${total} 筆，顯示前 ${visible} 筆。輸入名稱或代碼可縮小範圍。`, noCountryMatches: '找不到符合的國家或地區',
@@ -47,14 +57,14 @@ const translations = {
     heroLede: '按國家查看 OffSec 公開證照分布。',
     latestSnapshot: '最新資料', loadingHistory: '載入歷史資料…',
     atLeast: '至少', snapshots: n => `已累積 ${n} 日全球快照`, metricsLabel: 'OffSec 全球排行榜統計',
-    totalAccounts: '全球排行榜帳號', accountsCaption: '分頁取得並去重', reported: n => `（API 回報 ${n}）`,
+    totalAccounts: '全球排行榜帳號',
     credentialedAccounts: '至少擁有一張證照',
     countriesWithAccounts: '有帳號的國家／地區', unknownCountryCaption: '個帳號未設定國家',
     certificateTypes: '公開證照種類',
     worldTitle: '證照持有人遍布哪裡？',
     worldDescription: '國家顏色代表所選統計總數；點選地球或國家排行查看詳細資料。',
-    globeMetric: '地球顯示', globeMetricAria: '選擇地球顯示的統計項目', credentialedAccountsShort: '至少擁有一張證照', allAccounts: '排行榜帳號總數',
-    mapCertificatesTotal: '證照總數', mapAccountsTotal: '帳號總數', mapCertificateLabel: '依證照',
+    globeMetric: '證照', metricOptions: '證照選項', noMetricMatches: '找不到符合的選項', credentialedAccountsShort: '至少擁有一張證照', allAccounts: '排行榜帳號總數',
+    mapCertificatesTotal: '證照總數', mapAccountsTotal: '帳號總數',
     globeHelp: '拖曳旋轉 · 滾輪縮放', globeAria: '依 OffSec 公開帳號與證照持有人數著色的互動式地球',
     loadingGlobe: '正在載入地球與國家統計…', globeReady: '地球已載入 · 拖曳旋轉，滾輪縮放，點選國家查看資料',
     fewer: '較少', more: '較多', countryData: '國家資料', globalRankLabel: '全球排名', rankMetricCertificates: '依證照總數排名', rankMetricAccounts: '依帳號總數排名', rankMetricSpecific: certificate => `依 ${certificate} 持有人數排名`, tooltipCertificateSpecific: certificate => `${certificate} 持有人數`, notRanked: '尚無排名', countryPickerLabel: '尋找國家或地區', ipLookupPrefix: 'IP 自動選國會查詢', ipLookupSuffix: '；該服務會收到你的公開 IP。', ipDetecting: '正在依 IP 判斷國家…', ipSelected: country => `已依 IP 預選：${country}`, ipManual: '已手動選擇國家。', ipFailed: '無法判斷國家，請使用上方搜尋選擇。', countryPrompt: '在地球上選一個國家，或從排行挑選。',
@@ -71,6 +81,11 @@ const translations = {
     fetchError: '資料讀取失敗', globeError: e => `互動地球載入失敗：${e}。下方國家排行仍可使用。`
   },
   ja: {
+    jumpToCharts: 'グラフを見る ↓', globalCharts: '世界の統計グラフ', globalTrendTitle: '世界の推移',
+    globalTrendHelp: '地球儀で選択した指標を表示します。グラフのタップや矢印キーで日付ごとの数値を確認できます。',
+    trendRange: '表示期間', trend30: '30 日', trend90: '90 日', trendAll: '全期間', noSnapshot: 'スナップショットなし',
+    globalCoverageTitle: '国・地域別の資格保有率',
+    globalCoverageHelp: 'ランキングのアカウント数が最多の8か国・地域で、公開資格を1つ以上持つアカウントの割合を比較します。',
     jumpToCountries: '国・地域を探す ↓', jumpToCertificates: '資格を探す ↓',
     countrySearchPlaceholder: '例：台湾、TW', countryOptions: '該当する国・地域', clearCountry: '国・地域の選択を解除',
     countrySearchMore: (visible, total) => `${total} 件中 ${visible} 件を表示。名前やコードで絞り込めます。`, noCountryMatches: '該当する国・地域がありません',
@@ -83,14 +98,14 @@ const translations = {
     heroLede: '国・地域別の OffSec 公開資格保有数を確認できます。',
     latestSnapshot: '最新データ', loadingHistory: '履歴を読み込み中…',
     atLeast: '少なくとも', snapshots: n => `グローバル履歴 ${n} 日分`, metricsLabel: 'OffSec グローバルランキング統計',
-    totalAccounts: 'グローバルランキングのアカウント数', accountsCaption: 'ページごとに取得し重複を除外', reported: n => `（API 報告値 ${n}）`,
+    totalAccounts: 'グローバルランキングのアカウント数',
     credentialedAccounts: '資格を1つ以上保有するアカウント',
     countriesWithAccounts: 'アカウントがある国・地域', unknownCountryCaption: 'アカウントは国未設定',
     certificateTypes: '公開資格の種類',
     worldTitle: '資格保有者はどこにいる？',
     worldDescription: '国の色は選択した合計値を示します。地球またはランキングから国を選ぶと詳細を表示します。',
-    globeMetric: '地球儀に表示', globeMetricAria: '地球儀に表示する統計を選択', credentialedAccountsShort: '資格を1つ以上保有', allAccounts: 'ランキングアカウント総数',
-    mapCertificatesTotal: '資格総数', mapAccountsTotal: 'アカウント総数', mapCertificateLabel: '資格別',
+    globeMetric: '資格', metricOptions: '資格の選択肢', noMetricMatches: '該当する選択肢がありません', credentialedAccountsShort: '資格を1つ以上保有', allAccounts: 'ランキングアカウント総数',
+    mapCertificatesTotal: '資格総数', mapAccountsTotal: 'アカウント総数',
     globeHelp: 'ドラッグで回転 · スクロールでズーム', globeAria: 'OffSec 公開アカウントと資格数を色で示すインタラクティブ地球儀',
     loadingGlobe: '地球儀と国別統計を読み込み中…', globeReady: '地球儀を表示しました · ドラッグで回転、スクロールでズーム、国を選択して詳細を表示',
     fewer: '少ない', more: '多い', countryData: '国別データ', globalRankLabel: '世界ランキング', rankMetricCertificates: '資格総数順', rankMetricAccounts: 'アカウント総数順', rankMetricSpecific: certificate => `${certificate} の保有者数順`, tooltipCertificateSpecific: certificate => `${certificate} 保有者`, notRanked: 'ランキング対象外', countryPickerLabel: '国・地域を検索', ipLookupPrefix: 'IP による国の自動選択では', ipLookupSuffix: 'に問い合わせます。このサービスには公開 IP が送信されます。', ipDetecting: 'IP から国を確認しています…', ipSelected: country => `IP に基づき${country}を選択しました。`, ipManual: '国を手動で選択しました。', ipFailed: '国を判定できませんでした。検索欄から選択してください。', countryPrompt: '地球儀上の国、またはランキングから国を選択してください。',
@@ -110,13 +125,11 @@ const translations = {
 let currentLanguage = 'en';
 let globalNumber = new Intl.NumberFormat('en');
 const regionNames = new Map();
-const countrySearch = document.querySelector('#country-search');
-const countrySuggestions = document.querySelector('#country-suggestions');
-const countryOptionsList = document.querySelector('#country-options');
-const clearCountryButton = document.querySelector('#clear-country');
 const countrySuggestionLimit = 12;
 let countryOptions = [];
-let activeCountryIndex = -1;
+let countryPicker;
+let metricPicker;
+let globalTimeline;
 const globalApi = {
   globe: null,
   features: [],
@@ -151,28 +164,31 @@ async function initGlobal() {
     if (globalApi.latest) {
       renderGlobalSummary(window.globalHistorySnapshots || []);
       renderGlobalCertificates();
+      renderGlobalTrend();
+      renderGlobalCoverage();
       renderCountryRanking();
       indexCountryOptions();
-      populateMapMetricOptions();
+      metricPicker.refresh();
       if (globalApi.countryCode) selectCountry(globalApi.countryCode);
       if (globalApi.globe) updateGlobeColors();
     }
   });
   selector.disabled = false;
   applyLanguage();
-  initializeCountryPicker();
-  const metricSelector = document.querySelector('#map-metric');
-  metricSelector.addEventListener('change', () => setMapMetric(metricSelector.value));
+  countryPicker = createSuggestionPicker('#country-search', countryInputLabel, countryMatches, selectCountryFromControl, {
+    clearSelector: '#clear-country', onToggle: syncGlobePickerAnimation
+  });
+  metricPicker = createSuggestionPicker('#map-metric', mapMetricLabel, mapMetricMatches, setMapMetric, { onToggle: syncGlobePickerAnimation });
   const certificateSearch = document.querySelector('#global-cert-search');
   certificateSearch.addEventListener('input', filterGlobalCertificates);
   document.querySelector('#global-cert-grid').addEventListener('click', event => {
     const action = event.target.closest('.cert-action');
     if (!action || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    metricSelector.value = `certificate:${encodeURIComponent(action.dataset.certificate)}`;
-    setMapMetric(metricSelector.value);
-    metricSelector.focus({ preventScroll: true });
-    document.querySelector('#world-title').scrollIntoView({ block: 'start' });
+    setMapMetric(`certificate:${action.dataset.certificate}`);
+    const heading = document.querySelector('#world-title');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
   });
   try {
     const response = await fetch('./data/global-snapshots.json', { cache: 'no-store' });
@@ -182,8 +198,8 @@ async function initGlobal() {
     globalApi.latest = history.snapshots?.at(-1);
     if (!globalApi.latest) throw new Error('No global snapshots available');
     renderGlobalSummary(history.snapshots);
-    populateMapMetricOptions();
-    metricSelector.disabled = false;
+    initializeGlobalCharts();
+    metricPicker.enable();
     renderGlobalCertificates();
 
     try {
@@ -197,11 +213,13 @@ async function initGlobal() {
       });
       indexCountryOptions();
       renderCountryRanking();
+      renderGlobalCoverage();
       detectCountryByIp();
       initializeGlobe();
     } catch (error) {
       indexCountryOptions();
       renderCountryRanking();
+      renderGlobalCoverage();
       detectCountryByIp();
       globalApi.globeState = 'error';
       globalApi.globeError = error.message;
@@ -297,7 +315,7 @@ async function detectCountryByIp() {
       return;
     }
     globalApi.ipDetectedCountryCode = code;
-    if (!countryOptions.some(option => option.code === code)) indexCountryOptions();
+    if (!countryOptions.some(option => option.value === code)) indexCountryOptions();
     const feature = globalApi.featureByCode.get(code);
     const props = feature?.properties;
     const coords = props ? { lat: props.LABEL_Y || 0, lng: props.LABEL_X || 0 } : null;
@@ -317,8 +335,6 @@ function renderGlobalSummary(snapshots) {
   document.querySelector('#global-snapshot-date').textContent = latest.date || '—';
   document.querySelector('#global-snapshot-count').textContent = t('snapshots')(globalNumber.format(snapshots.length));
   setAtLeast(document.querySelector('#global-total-count'), globalNumber.format(latest.total_accounts || 0));
-  document.querySelector('#global-account-reconciliation').textContent = latest.reported_total_accounts
-    ? t('reported')(globalNumber.format(latest.reported_total_accounts)) : '';
   setAtLeast(document.querySelector('#global-credentialed-count'), globalNumber.format(latest.accounts_with_credentials || 0));
   document.querySelector('#global-country-count').textContent = globalNumber.format(latest.countries_with_accounts || 0);
   setAtLeast(document.querySelector('#global-unknown-count'), globalNumber.format(latest.unknown_country_accounts || 0));
@@ -357,59 +373,8 @@ function countryName(feature, fallbackCode = null) {
   return feature?.properties?.ADMIN || feature?.properties?.NAME_EN || code || 'Unknown';
 }
 
-function normalizeCountryQuery(value) {
-  return value.trim().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('臺', '台').toLowerCase();
-}
-
-function initializeCountryPicker() {
-  const group = countrySearch.closest('.country-search-group');
-  countrySearch.addEventListener('focus', () => {
-    countrySearch.select();
-    showCountrySuggestions();
-  });
-  countrySearch.addEventListener('click', () => {
-    if (countrySuggestions.hidden) {
-      countrySearch.select();
-      showCountrySuggestions();
-    }
-  });
-  countrySearch.addEventListener('input', showCountrySuggestions);
-  countrySearch.addEventListener('keydown', event => {
-    if (event.isComposing) return;
-    if (event.key === 'Escape' && !countrySuggestions.hidden) {
-      event.preventDefault();
-      closeCountrySuggestions();
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (countrySuggestions.hidden) showCountrySuggestions();
-      const offset = event.key === 'ArrowDown' ? 1 : -1;
-      setActiveCountry(Math.max(0, Math.min(countryOptionsList.children.length - 1, activeCountryIndex + offset)));
-      countryOptionsList.children[activeCountryIndex]?.scrollIntoView({ block: 'nearest' });
-    } else if (event.key === 'Enter' && !countrySuggestions.hidden && activeCountryIndex >= 0) {
-      event.preventDefault();
-      selectCountryFromControl(countryOptionsList.children[activeCountryIndex].dataset.code);
-    }
-  });
-  countryOptionsList.addEventListener('mousedown', event => {
-    if (event.target.closest('[role="option"]')) event.preventDefault();
-  });
-  countryOptionsList.addEventListener('click', event => {
-    const option = event.target.closest('[role="option"]');
-    if (option) selectCountryFromControl(option.dataset.code);
-  });
-  group.addEventListener('focusout', event => {
-    if (!group.contains(event.relatedTarget)) closeCountrySuggestions();
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!group.contains(event.target)) closeCountrySuggestions();
-  });
-  clearCountryButton.addEventListener('click', () => {
-    selectCountryFromControl('');
-    countrySearch.focus();
-  });
-}
-
-function countryInputLabel(code) {
+function countryInputLabel() {
+  const code = globalApi.countryCode;
   return code ? `${countryName(globalApi.featureByCode.get(code), code)} (${code})` : '';
 }
 
@@ -427,81 +392,34 @@ function indexCountryOptions() {
       const name = countryName(feature, code);
       const label = `${name} (${code})`;
       const terms = [code, name, label, feature?.properties?.NAME_EN, feature?.properties?.ADMIN]
-        .filter(Boolean).map(normalizeCountryQuery);
-      return { code, name, label, terms };
+        .filter(Boolean).map(normalizePickerQuery);
+      return { value: code, name, label, terms };
     })
     .sort((a, b) => collator.compare(a.name, b.name));
-  countrySearch.disabled = false;
-  if (!countrySuggestions.hidden) showCountrySuggestions();
-  else syncCountryPicker();
+  countryPicker.enable();
 }
 
-function showCountrySuggestions() {
-  const value = countrySearch.value;
-  const query = value === countryInputLabel(globalApi.countryCode) ? '' : normalizeCountryQuery(value);
+function countryMatches(query) {
   let matches = countryOptions;
   if (query) {
     matches = countryOptions.filter(({ terms }) => terms.some(term => term.includes(query)));
     matches.sort((a, b) => Number(b.terms.includes(query)) - Number(a.terms.includes(query)));
   } else if (globalApi.countryCode) {
-    const selected = countryOptions.find(option => option.code === globalApi.countryCode);
+    const selected = countryOptions.find(option => option.value === globalApi.countryCode);
     if (selected) matches = [selected, ...countryOptions.filter(option => option !== selected)];
   }
-
-  if (countrySuggestions.hidden) globalApi.globe?.pauseAnimation();
-  countrySuggestions.hidden = false;
-  countrySearch.setAttribute('aria-expanded', 'true');
-  const visibleMatches = matches.slice(0, countrySuggestionLimit);
-  countryOptionsList.replaceChildren(...visibleMatches.map(({ code, label }) => {
-    const option = document.createElement('li');
-    option.id = `country-option-${code}`;
-    option.dataset.code = code;
-    option.setAttribute('role', 'option');
-    option.setAttribute('aria-selected', 'false');
-    option.textContent = label;
-    return option;
-  }));
-  countryOptionsList.scrollTop = 0;
-  setActiveCountry(query && visibleMatches.length ? 0 : -1);
-
-  const status = document.querySelector('#country-search-status');
-  if (!matches.length) status.textContent = t('noCountryMatches');
-  else if (matches.length > visibleMatches.length) {
-    status.textContent = t('countrySearchMore')(globalNumber.format(visibleMatches.length), globalNumber.format(matches.length));
-  } else status.textContent = '';
-  clearCountryButton.hidden = !value && !globalApi.countryCode;
-}
-
-function setActiveCountry(index) {
-  countryOptionsList.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false');
-  const option = countryOptionsList.children[index];
-  activeCountryIndex = option ? index : -1;
-  if (option) {
-    option.setAttribute('aria-selected', 'true');
-    countrySearch.setAttribute('aria-activedescendant', option.id);
-  } else {
-    countrySearch.removeAttribute('aria-activedescendant');
+  const options = matches.slice(0, countrySuggestionLimit);
+  let message = '';
+  if (!matches.length) message = t('noCountryMatches');
+  else if (matches.length > options.length) {
+    message = t('countrySearchMore')(globalNumber.format(options.length), globalNumber.format(matches.length));
   }
-}
-
-function syncCountryPicker() {
-  if (!countrySuggestions.hidden) return;
-  countrySearch.value = countryInputLabel(globalApi.countryCode);
-  clearCountryButton.hidden = !countrySearch.value;
-}
-
-function closeCountrySuggestions() {
-  if (countrySuggestions.hidden) return;
-  countrySuggestions.hidden = true;
-  countrySearch.setAttribute('aria-expanded', 'false');
-  setActiveCountry(-1);
-  syncCountryPicker();
-  globalApi.globe?.resumeAnimation();
+  return { options, message };
 }
 
 function selectCountryFromControl(code) {
   markManualCountrySelection();
-  closeCountrySuggestions();
+  countryPicker.close();
   if (!code) {
     clearCountrySelection();
     return;
@@ -512,7 +430,7 @@ function selectCountryFromControl(code) {
 
 function clearCountrySelection() {
   globalApi.countryCode = null;
-  syncCountryPicker();
+  countryPicker.refresh();
   document.querySelector('#country-prompt').hidden = false;
   document.querySelector('#country-detail').hidden = true;
   document.querySelectorAll('.country-rank-button').forEach(button => button.classList.remove('is-selected'));
@@ -533,34 +451,66 @@ function metricValue(country) {
   return Number(country?.[globalApi.metric] || 0);
 }
 
-function populateMapMetricOptions() {
-  const selector = document.querySelector('#map-metric');
-  const selectedValue = globalApi.selectedCertificate
-    ? `certificate:${encodeURIComponent(globalApi.selectedCertificate)}` : globalApi.metric;
-  selector.replaceChildren();
-  [
-    ['certificates', t('mapCertificatesTotal')],
-    ['accounts', t('mapAccountsTotal')]
-  ].forEach(([value, label]) => {
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = label;
-    selector.append(option);
-  });
-  const certificateGroup = document.createElement('optgroup');
-  certificateGroup.label = t('mapCertificateLabel');
-  const certificates = globalApi.latest?.certificates || {};
-  Object.keys(certificates)
-    .sort((a, b) => Number(certificates[b]) - Number(certificates[a]) || a.localeCompare(b))
-    .forEach(certificate => {
-      const option = document.createElement('option');
-      option.value = `certificate:${encodeURIComponent(certificate)}`;
-      option.textContent = certificate;
-      certificateGroup.append(option);
+function initializeGlobalCharts() {
+  const range = document.querySelector('#global-trend-range');
+  globalTimeline = createTimeline(
+    document.querySelector('#global-trend-chart'),
+    document.querySelector('#global-trend-current'),
+    count => globalNumber.format(count),
+    (date, count) => `${date} · ${count === undefined ? t('noSnapshot') : `${t('atLeast')} ${globalNumber.format(count)}`}`,
+  );
+  range.disabled = false;
+  range.addEventListener('change', renderGlobalTrend);
+  renderGlobalTrend();
+}
+
+function renderGlobalTrend() {
+  const days = Number(document.querySelector('#global-trend-range :checked').value);
+  document.querySelector('#global-trend-metric').textContent = mapMetricLabel();
+  const readings = window.globalHistorySnapshots.map(snapshot => [
+    snapshot.date,
+    globalApi.metric === 'accounts' ? snapshot.total_accounts : metricValue(snapshot)
+  ]);
+  globalTimeline.setData(readings, days);
+}
+
+function renderGlobalCoverage() {
+  const percentage = new Intl.NumberFormat(globalNumber.resolvedOptions().locale, { maximumFractionDigits: 1, style: 'percent' });
+  const countries = Object.entries(globalApi.latest.countries || {})
+    .filter(([code, country]) => !isUnknownCountry(code) && country.accounts > 0)
+    .sort(([codeA, a], [codeB, b]) => b.accounts - a.accounts || codeA.localeCompare(codeB))
+    .slice(0, 8);
+  renderBarChart(document.querySelector('#global-coverage-chart'), countries.map(([code, country]) => {
+    const rate = country.accounts_with_credentials / country.accounts;
+    const link = document.createElement('a');
+    link.href = '#world-title';
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      selectCountryFromControl(code);
     });
-  selector.append(certificateGroup);
-  if (!Object.prototype.hasOwnProperty.call(certificates, globalApi.selectedCertificate)) globalApi.selectedCertificate = null;
-  selector.value = Array.from(selector.options).some(option => option.value === selectedValue) ? selectedValue : globalApi.metric;
+    return {
+      label: countryName(globalApi.featureByCode.get(code), code), value: rate,
+      display: percentage.format(rate),
+      detail: `${globalNumber.format(country.accounts_with_credentials)} / ${globalNumber.format(country.accounts)}`,
+      link
+    };
+  }), 1);
+}
+
+function mapMetricLabel() {
+  return globalApi.selectedCertificate || t(globalApi.metric === 'accounts' ? 'mapAccountsTotal' : 'mapCertificatesTotal');
+}
+
+function mapMetricMatches(query) {
+  const certificates = globalApi.latest.certificates || {};
+  const options = matchPickerLabels([
+    { value: 'certificates', label: t('mapCertificatesTotal') },
+    { value: 'accounts', label: t('mapAccountsTotal') },
+    ...Object.keys(certificates)
+      .sort((a, b) => Number(certificates[b]) - Number(certificates[a]) || a.localeCompare(b))
+      .map(cert => ({ value: `certificate:${cert}`, label: cert }))
+  ], query);
+  return { options, message: options.length ? '' : t('noMetricMatches') };
 }
 
 function renderCountryRanking() {
@@ -601,7 +551,7 @@ function renderCountryRanking() {
 
 function selectCountry(code, coordinates) {
   globalApi.countryCode = code;
-  syncCountryPicker();
+  countryPicker.refresh();
   const feature = globalApi.featureByCode.get(code);
   const record = globalApi.latest.countries?.[code] || { accounts: 0, accounts_with_credentials: 0, certificates: {} };
   document.querySelector('#country-prompt').hidden = true;
@@ -690,10 +640,17 @@ function setMapMetric(value) {
   const prefix = 'certificate:';
   const byCertificate = value.startsWith(prefix);
   globalApi.metric = byCertificate ? 'certificates' : value;
-  globalApi.selectedCertificate = byCertificate ? decodeURIComponent(value.slice(prefix.length)) : null;
+  globalApi.selectedCertificate = byCertificate ? value.slice(prefix.length) : null;
+  metricPicker.refresh();
+  renderGlobalTrend();
   renderCountryRanking();
   updateGlobeColors();
   updateSelectedCountryRank();
+}
+
+function syncGlobePickerAnimation() {
+  if (document.querySelector('.suggestion-picker [aria-expanded="true"]')) globalApi.globe?.pauseAnimation();
+  else globalApi.globe?.resumeAnimation();
 }
 
 function initializeGlobe() {
@@ -717,7 +674,7 @@ function initializeGlobe() {
     .polygonsTransitionDuration(300)
     .onPolygonClick((feature, _event, coords) => {
       markManualCountrySelection();
-      closeCountrySuggestions();
+      countryPicker.close();
       selectCountry(countryCode(feature), coords);
     });
 
@@ -735,7 +692,7 @@ function initializeGlobe() {
   updateGlobeColors();
   globalApi.globeState = 'ready';
   renderGlobeStatus();
-  if (!countrySuggestions.hidden) globalApi.globe.pauseAnimation();
+  if (document.querySelector('.suggestion-picker [aria-expanded="true"]')) globalApi.globe.pauseAnimation();
 
   const resizeObserver = new ResizeObserver(() => {
     globalApi.globe.width(container.clientWidth).height(container.clientHeight);

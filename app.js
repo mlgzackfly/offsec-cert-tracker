@@ -1,11 +1,10 @@
 const numberFormat = new Intl.NumberFormat('zh-TW');
-const dayMs = 24 * 60 * 60 * 1000;
 const usersPerPage = 20;
 let snapshots = [];
 let latest = {};
-let chartDay = null;
-let chartLayout = null;
+let certificateTimeline;
 let directoryUsers = null;
+let selectedUserCertificate = '';
 let matchingUsers = [];
 let shownUsers = 0;
 
@@ -52,8 +51,32 @@ function render() {
   renderPodium(latest.top_holders || [], certificateBadges);
   renderCertificateCards(certs, certificateBadges, snapshots.at(-2));
   if (certs.length) initializeChart();
-  initializeCertificateSearch();
+  renderBarChart(document.querySelector('#taiwan-popular-chart'), certs.slice(0, 8).map(cert => ({
+    label: cert, value: counts[cert], display: numberFormat.format(counts[cert]), link: makeCertificateHolderLink(cert)
+  })));
+  renderRecentCertificateChanges(counts);
   initializeUserDirectory(certs);
+}
+
+function renderRecentCertificateChanges(counts) {
+  const status = document.querySelector('#taiwan-changes-status');
+  const cutoff = new Date(Date.parse(latest.date) - 30 * 86400000).toISOString().slice(0, 10);
+  const previous = snapshots.find(snapshot => snapshot.date >= cutoff && snapshot.date < latest.date);
+  if (!previous) {
+    status.textContent = '近 30 天尚無足夠的快照可比較。';
+    return;
+  }
+  const before = previous.certificates || {};
+  const changes = [...new Set([...Object.keys(counts), ...Object.keys(before)])]
+    .map(cert => ({ cert, value: (counts[cert] || 0) - (before[cert] || 0) }))
+    .filter(change => change.value !== 0)
+    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.cert.localeCompare(b.cert))
+    .slice(0, 8);
+  const period = `${previous.date} → ${latest.date}`;
+  status.textContent = changes.length ? `${period} · 持有帳號數淨變化` : `${period} · 持有帳號數無變化`;
+  renderBarChart(document.querySelector('#taiwan-changes-chart'), changes.map(({ cert, value }) => ({
+    label: cert, value, display: formatDelta(value), link: makeCertificateHolderLink(cert)
+  })));
 }
 
 function formatDelta(value) {
@@ -232,41 +255,39 @@ function makeCertificateHolderLink(cert) {
   return link;
 }
 
-function initializeCertificateSearch() {
-  const search = document.querySelector('#cert-search');
-  const grid = document.querySelector('#cert-grid');
-  const status = document.querySelector('#cert-search-status');
-  search.disabled = false;
-  search.addEventListener('input', () => {
-    const query = search.value.trim().toLowerCase();
-    let matches = 0;
-    for (const action of grid.querySelectorAll('.cert-action')) {
-      const visible = action.dataset.certificate.toLowerCase().includes(query);
-      action.closest('.cert-card').hidden = !visible;
-      if (visible) matches += 1;
-    }
-    status.textContent = !query ? '' : matches ? `找到 ${matches} 種證照` : '找不到符合的證照';
-  });
-}
-
 async function initializeUserDirectory(catalogCertificates) {
   const search = document.querySelector('#user-search');
-  const filter = document.querySelector('#user-certificate');
   const trendLink = document.querySelector('#user-cert-trend');
   const heading = document.querySelector('#user-directory-title');
+  const allCertificates = '不限證照';
+  const certificateOptions = [{ value: '', label: allCertificates }];
+  const picker = createSuggestionPicker(
+    '#user-certificate',
+    () => selectedUserCertificate || allCertificates,
+    query => {
+      const options = matchPickerLabels(certificateOptions, query);
+      return { options, message: options.length ? '' : '找不到符合的證照。' };
+    },
+    selectUserCertificate,
+  );
+
+  function selectUserCertificate(cert) {
+    selectedUserCertificate = cert;
+    picker.refresh();
+    filterUserDirectory();
+  }
+
   search.addEventListener('input', filterUserDirectory);
-  filter.addEventListener('change', filterUserDirectory);
-  trendLink.addEventListener('click', () => selectChartCertificate(filter.value));
+  trendLink.addEventListener('click', () => selectChartCertificate(selectedUserCertificate));
   document.querySelector('#user-results-more').addEventListener('click', appendMatchingUsers);
   document.querySelector('main').addEventListener('click', event => {
     const action = event.target.closest('a[data-certificate]');
     if (!action || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const cert = action.dataset.certificate;
-    if (![...filter.options].some(option => option.value === cert)) filter.add(new Option(cert, cert));
-    filter.value = cert;
+    picker.close();
     search.value = '';
-    filterUserDirectory();
+    selectUserCertificate(cert);
     selectChartCertificate(cert);
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: 'start' });
@@ -276,17 +297,14 @@ async function initializeUserDirectory(catalogCertificates) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const directory = await response.json();
     const collator = new Intl.Collator('zh-TW', { numeric: true, sensitivity: 'base' });
-    directoryUsers = directory.users.map(user => ({ ...user, searchName: normalizeUserQuery(user.username) }))
-      .sort((a, b) => collator.compare(a.username || a.id, b.username || b.id) || collator.compare(a.id, b.id));
-    const selected = filter.value;
+    directoryUsers = directory.users.filter(user => user.username)
+      .map(({ username, certificates }) => ({ username, certificates, searchName: normalizeUserQuery(username) }))
+      .sort((a, b) => collator.compare(a.username, b.username));
     const certificates = new Set([...catalogCertificates, ...directoryUsers.flatMap(user => user.certificates)]);
-    if (selected) certificates.add(selected);
-    for (const option of [...filter.options].slice(1)) option.remove();
-    for (const cert of [...certificates].sort(collator.compare)) filter.add(new Option(cert, cert));
-    filter.value = selected;
+    certificateOptions.push(...[...certificates].sort(collator.compare).map(cert => ({ value: cert, label: cert })));
     document.querySelector('#user-directory-date').textContent = `，更新於 ${directory.date}`;
     search.disabled = false;
-    filter.disabled = false;
+    picker.enable();
     filterUserDirectory();
   } catch (_) {
     document.querySelector('#user-results-status').textContent = '目前無法載入使用者資料。';
@@ -301,12 +319,11 @@ function selectChartCertificate(cert) {
   const select = document.querySelector('#chart-cert');
   if (select.value === cert || ![...select.options].some(option => option.value === cert)) return;
   select.value = cert;
-  chartDay = null;
   drawChart();
 }
 
 function filterUserDirectory() {
-  const cert = document.querySelector('#user-certificate').value;
+  const cert = selectedUserCertificate;
   const chartOptions = document.querySelector('#chart-cert').options;
   document.querySelector('#user-cert-trend').hidden = !cert || ![...chartOptions].some(option => option.value === cert);
   if (directoryUsers === null) return;
@@ -314,10 +331,10 @@ function filterUserDirectory() {
   document.querySelector('#user-results').replaceChildren();
   shownUsers = 0;
   matchingUsers = query || cert ? directoryUsers.filter(user => (
-    (!query || user.id.toLowerCase() === query || user.searchName.includes(query)) &&
+    (!query || user.searchName.includes(query)) &&
     (!cert || user.certificates.includes(cert))
   )) : [];
-  if (query) matchingUsers.sort((a, b) => Number(b.id.toLowerCase() === query) - Number(a.id.toLowerCase() === query));
+  if (query) matchingUsers.sort((a, b) => Number(b.searchName === query) - Number(a.searchName === query));
   appendMatchingUsers();
 }
 
@@ -326,25 +343,18 @@ function appendMatchingUsers() {
   const end = Math.min(shownUsers + usersPerPage, matchingUsers.length);
   for (const user of matchingUsers.slice(shownUsers, end)) {
     const row = document.createElement('li');
-    const identity = document.createElement('div');
     const name = document.createElement('strong');
-    name.textContent = user.username || 'OffSec 使用者';
-    identity.append(name);
-    if (user.id) {
-      const id = document.createElement('small');
-      id.textContent = `ID ${user.id}`;
-      identity.append(id);
-    }
+    name.textContent = user.username;
     const certs = document.createElement('p');
     certs.textContent = user.certificates.join(' · ') || '未列出公開證照';
-    row.append(identity, certs);
+    row.append(name, certs);
     results.append(row);
   }
   shownUsers = end;
   document.querySelector('#user-results-more').hidden = shownUsers >= matchingUsers.length;
   const status = document.querySelector('#user-results-status');
-  const hasFilter = document.querySelector('#user-search').value.trim() || document.querySelector('#user-certificate').value;
-  if (!hasFilter) status.textContent = '輸入使用者 ID、名稱，或選擇證照。';
+  const hasFilter = document.querySelector('#user-search').value.trim() || selectedUserCertificate;
+  if (!hasFilter) status.textContent = '輸入 username，或選擇證照。';
   else if (!matchingUsers.length) status.textContent = '找不到符合條件的帳號。';
   else {
     const total = numberFormat.format(matchingUsers.length);
@@ -366,118 +376,23 @@ function fallbackBadgeUrl(cert) {
 function initializeChart() {
   const select = document.querySelector('#chart-cert');
   const range = document.querySelector('#chart-range');
-  const svg = document.querySelector('#trend-chart');
+  certificateTimeline = createTimeline(
+    document.querySelector('#trend-chart'),
+    document.querySelector('#chart-current'),
+    count => numberFormat.format(count),
+    (date, count) => count === undefined ? `${date} · 無快照` : `${date} · 至少 ${numberFormat.format(count)} 人`,
+  );
   select.disabled = false;
   range.disabled = false;
-  for (const control of [select, range]) {
-    control.addEventListener('change', () => {
-      chartDay = null;
-      drawChart();
-    });
-  }
-  svg.addEventListener('click', event => {
-    const bounds = svg.getBoundingClientRect();
-    const fraction = (event.clientX - bounds.left - chartLayout.left) / chartLayout.plotWidth;
-    inspectChartDay(Math.round(chartLayout.firstDay + fraction * (chartLayout.lastDay - chartLayout.firstDay)));
-  });
-  svg.addEventListener('keydown', event => {
-    const targets = {
-      ArrowLeft: chartDay - 1, ArrowRight: chartDay + 1,
-      Home: chartLayout.firstDay, End: chartLayout.lastDay
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    inspectChartDay(targets[event.key]);
-  });
-  new ResizeObserver(drawChart).observe(svg);
+  select.addEventListener('change', drawChart);
+  range.addEventListener('change', drawChart);
   drawChart();
-}
-
-function inspectChartDay(day) {
-  const { firstDay, lastDay, counts, x, y, top, bottom } = chartLayout;
-  chartDay = Math.max(firstDay, Math.min(lastDay, day));
-  const date = new Date(chartDay * dayMs).toISOString().slice(0, 10);
-  const count = counts.get(chartDay);
-  const output = document.querySelector('#chart-current');
-  const label = count === undefined
-    ? `${date} · 無快照`
-    : `${date} · 至少 ${numberFormat.format(count)} 人`;
-  if (output.textContent !== label) output.textContent = label;
-
-  const marker = document.querySelector('#chart-marker');
-  const position = x(chartDay);
-  marker.innerHTML = `<line class="chart-guide" x1="${position}" x2="${position}" y1="${top}" y2="${bottom}"/>`
-    + (count === undefined ? '' : `<circle class="chart-dot" cx="${position}" cy="${y(count)}" r="4"/>`);
 }
 
 function drawChart() {
   const cert = document.querySelector('#chart-cert').value;
-  const svg = document.querySelector('#trend-chart');
-  const width = svg.clientWidth;
-  const height = svg.clientHeight;
-  if (!width || !height) return;
-  const lastDay = Date.parse(snapshots.at(-1).date) / dayMs;
-  const earliest = Date.parse(snapshots[0].date) / dayMs;
   const range = Number(document.querySelector('#chart-range :checked').value);
-  const firstDay = range ? Math.max(earliest, lastDay - range + 1) : earliest;
-  const counts = new Map();
-  for (const snapshot of snapshots) {
-    const day = Date.parse(snapshot.date) / dayMs;
-    if (day >= firstDay) counts.set(day, Number(snapshot.certificates?.[cert] || 0));
-  }
-
-  const values = [...counts.values()];
-  const minimum = Math.min(...values);
-  const maximum = Math.max(...values);
-  const rawStep = Math.max(1, (maximum - minimum) / 3);
-  const magnitude = 10 ** Math.floor(Math.log10(rawStep));
-  const step = ([1, 2, 5, 10].find(size => size * magnitude >= rawStep)) * magnitude;
-  const lower = Math.max(0, Math.floor((minimum - step / 2) / step) * step);
-  const upper = Math.ceil((maximum + step / 2) / step) * step;
-
-  const left = width < 360 ? 43 : 53;
-  const right = width - 12;
-  const top = 13;
-  const bottom = height - 32;
-  const plotWidth = right - left;
-  const span = lastDay - firstDay;
-  const x = day => left + (span ? (day - firstDay) / span : 0.5) * plotWidth;
-  const y = count => bottom - (count - lower) / (upper - lower) * (bottom - top);
-  chartLayout = { firstDay, lastDay, counts, left, plotWidth, top, bottom, x, y };
-  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-
-  let markup = '';
-  for (let count = lower; count <= upper; count += step) {
-    const lineY = y(count);
-    markup += `<line class="gridline" x1="${left}" x2="${right}" y1="${lineY}" y2="${lineY}"/>`
-      + `<text class="axis-label" x="${left - 7}" y="${lineY + 4}" text-anchor="end">${numberFormat.format(count)}</text>`;
-  }
-
-  const tickCount = Math.min(Math.floor(plotWidth / 75), span);
-  for (let index = 0; index <= tickCount; index += 1) {
-    const day = tickCount ? firstDay + Math.round(index * span / tickCount) : firstDay;
-    const date = new Date(day * dayMs).toISOString().slice(5, 10);
-    const anchor = index === 0 ? 'start' : index === tickCount ? 'end' : 'middle';
-    markup += `<text class="axis-date-label" x="${x(day)}" y="${height - 7}" text-anchor="${anchor}">${date}</text>`;
-  }
-
-  const points = Array.from(counts, ([day, count]) => [x(day), y(count)]);
-  const [[firstX, firstY]] = points;
-  if (points.length === 1) {
-    markup += `<circle class="chart-point" cx="${firstX}" cy="${firstY}" r="3"/>`;
-  } else {
-    const path = [`M ${firstX} ${firstY}`];
-    for (let index = 1; index < points.length; index += 1) {
-      const [previousX, previousY] = points[index - 1];
-      const [pointX, pointY] = points[index];
-      const middleX = (previousX + pointX) / 2;
-      path.push(`C ${middleX} ${previousY} ${middleX} ${pointY} ${pointX} ${pointY}`);
-    }
-    markup += `<path class="chart-line" d="${path.join(' ')}"/>`;
-  }
-
-  svg.innerHTML = markup + '<g id="chart-marker" aria-hidden="true"></g>';
-  inspectChartDay(chartDay ?? lastDay);
+  certificateTimeline.setData(snapshots.map(snapshot => [snapshot.date, snapshot.certificates?.[cert] || 0]), range);
 }
 
 init();

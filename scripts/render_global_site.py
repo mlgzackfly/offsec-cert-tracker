@@ -89,8 +89,6 @@ def render(output_path):
             f'<span class="stamp-caption" id="global-snapshot-count">{len(snapshots):,} daily global snapshots</span>',
         '<strong id="global-total-count">—</strong>':
             f'<strong id="global-total-count">{latest.get("total_accounts", 0):,}</strong>',
-        '<span id="global-account-reconciliation"></span>':
-            f'<span id="global-account-reconciliation">(API reports {latest.get("reported_total_accounts", latest.get("total_accounts", 0)):,})</span>',
         '<strong id="global-credentialed-count">—</strong>':
             f'<strong id="global-credentialed-count">{latest.get("accounts_with_credentials", 0):,}</strong>',
         '<strong id="global-country-count">—</strong>':

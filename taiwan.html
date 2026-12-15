@@ -24,7 +24,7 @@
   <meta name="twitter:image:alt" content="台灣 OffSec 證照觀察：每日追蹤公開證照與持有人數">
   <title>台灣 OffSec 證照統計與排行榜</title>
   <script id="seo-schema" type="application/ld+json">{}</script>
-  <link rel="stylesheet" href="style.css?v=taiwan-users">
+  <link rel="stylesheet" href="style.css?v=certificate-changes">
 </head>
 <body>
   <header class="topbar">
@@ -86,6 +86,19 @@
       </div>
     </section>
 
+    <section class="dashboard-charts" aria-label="台灣證照圖表">
+      <article class="dashboard-chart" aria-labelledby="taiwan-popular-title">
+        <h2 id="taiwan-popular-title">熱門證照</h2>
+        <p>前八名公開證照的持有帳號數。點選證照可查看持有人。</p>
+        <ol id="taiwan-popular-chart" class="chart-bars"></ol>
+      </article>
+      <article class="dashboard-chart" aria-labelledby="taiwan-changes-title">
+        <h2 id="taiwan-changes-title">近 30 天證照人數變化</h2>
+        <p id="taiwan-changes-status">載入快照…</p>
+        <ol id="taiwan-changes-chart" class="chart-bars chart-bars-diverging"></ol>
+      </article>
+    </section>
+
     <section class="podium-section" aria-labelledby="podium-title">
       <div class="section-intro">
         <h2 id="podium-title">證照排行</h2>
@@ -99,11 +112,6 @@
         <div><p class="eyebrow">證照圖鑑</p><h2 id="cert-title">台灣帳號公開的證照</h2></div>
         <p><span id="cert-type-count">—</span> 種證照 · 紅色標記為 <span id="cert-compare-period">較前一日</span> 人數變化</p>
       </div>
-      <div class="cert-finder">
-        <label for="cert-search">搜尋證照</label>
-        <input type="search" id="cert-search" placeholder="例如 OSCP+" aria-controls="cert-grid" disabled>
-        <p id="cert-search-status" role="status"></p>
-      </div>
       <div id="cert-grid" class="cert-grid" aria-live="polite"></div>
     </section>
 
@@ -115,12 +123,16 @@
       <div class="user-directory-card">
         <div class="user-directory-controls">
           <div>
-            <label for="user-search">使用者 ID 或名稱</label>
-            <input id="user-search" type="search" autocomplete="off" placeholder="例如 123456" aria-controls="user-results" disabled>
+            <label for="user-search">Username</label>
+            <input id="user-search" type="search" autocomplete="off" aria-controls="user-results" disabled>
           </div>
-          <div>
-            <label for="user-certificate">篩選證照</label>
-            <select id="user-certificate" aria-controls="user-results" disabled><option value="">不限證照</option></select>
+          <div class="suggestion-picker">
+            <label for="user-certificate">證照</label>
+            <input type="text" id="user-certificate" value="不限證照" role="combobox" aria-autocomplete="list" aria-controls="user-certificate-options" aria-expanded="false" autocomplete="off" spellcheck="false" disabled>
+            <div class="picker-suggestions" hidden>
+              <ul id="user-certificate-options" role="listbox" aria-label="證照選項"></ul>
+              <p role="status"></p>
+            </div>
           </div>
           <a id="user-cert-trend" href="#trend-title" hidden>查看證照趨勢 ↑</a>
         </div>
@@ -138,6 +150,8 @@
   </main>
 
   <footer><a class="footer-brand" href="./">OFFSEC / TAIWAN</a><span>公開資料每日觀察 <i>·</i> 時間採台北時區</span></footer>
-  <script src="app.js?v=taiwan-users" defer></script>
+  <script src="picker.js?v=1" defer></script>
+  <script src="charts.js?v=2" defer></script>
+  <script src="app.js?v=certificate-changes" defer></script>
 </body>
 </html>

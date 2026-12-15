@@ -23,10 +23,12 @@
   <meta name="twitter:image" content="https://offsec.mlgzackfly.tw/assets/offsec-logo.png">
   <meta name="twitter:image:alt" content="OffSec — The Path to a Secure Future">
   <title>OffSec Global Certificate Map and Statistics</title>
-  <link rel="stylesheet" href="style.css?v=continuous-trend">
-  <link rel="stylesheet" href="global.css?v=country-picker">
+  <link rel="stylesheet" href="style.css?v=dashboard-charts">
+  <link rel="stylesheet" href="global.css?v=shared-picker">
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
-  <script src="global.js?v=country-picker" defer></script>
+  <script src="picker.js?v=1" defer></script>
+  <script src="charts.js?v=2" defer></script>
+  <script src="global.js?v=dashboard-charts" defer></script>
 </head>
 <body class="global-page">
   <header class="topbar">
@@ -56,7 +58,7 @@
         <p class="eyebrow" data-i18n="heroEyebrow">Worldwide · Public leaderboard data</p>
         <h1 data-i18n="heroTitle">OffSec Global<br><span>Certificate Map</span></h1>
         <p class="hero-lede" data-i18n="heroLede">Explore public OffSec certificate counts by country.</p>
-        <div class="hero-actions"><a class="hero-action" href="#world-title" data-i18n="jumpToCountries">Find a country ↓</a><a href="#global-cert-title" data-i18n="jumpToCertificates">Find a certificate ↓</a></div>
+        <div class="hero-actions"><a class="hero-action" href="#world-title" data-i18n="jumpToCountries">Find a country ↓</a><a href="#global-trend-title" data-i18n="jumpToCharts">View charts ↓</a><a href="#global-cert-title" data-i18n="jumpToCertificates">Find a certificate ↓</a></div>
       </div>
       <aside class="hero-stamp" aria-label="Snapshot update information" data-i18n-aria="stampAria">
         <span class="stamp-label" data-i18n="latestSnapshot">Latest data</span>
@@ -66,7 +68,7 @@
     </section>
 
     <section class="metrics global-metrics" aria-label="OffSec global leaderboard statistics" data-i18n-aria="metricsLabel">
-      <article class="metric metric-dark"><div class="metric-label"><h2 data-i18n="totalAccounts">Global leaderboard accounts</h2></div><strong id="global-total-count">—</strong><p><span data-i18n="accountsCaption">Unique accounts</span> <span id="global-account-reconciliation"></span></p></article>
+      <article class="metric metric-dark"><div class="metric-label"><h2 data-i18n="totalAccounts">Global leaderboard accounts</h2></div><strong id="global-total-count">—</strong></article>
       <article class="metric metric-accent"><div class="metric-label"><h2 data-i18n="credentialedAccounts">Accounts with at least one certificate</h2></div><strong id="global-credentialed-count">—</strong></article>
       <article class="metric metric-light"><div class="metric-label"><h2 data-i18n="countriesWithAccounts">Countries / regions with accounts</h2></div><strong id="global-country-count">—</strong><p><span id="global-unknown-count">—</span> <span data-i18n="unknownCountryCaption">accounts without a country</span></p></article>
       <article class="metric metric-purple"><div class="metric-label"><h2 data-i18n="certificateTypes">Public certificate types</h2></div><strong id="global-cert-count">—</strong></article>
@@ -74,27 +76,28 @@
 
     <section class="world-section" aria-labelledby="world-title">
       <div class="section-intro">
-        <h2 id="world-title" data-i18n="worldTitle">Where are certificate holders?</h2>
+        <h2 id="world-title" data-i18n="worldTitle" tabindex="-1">Where are certificate holders?</h2>
         <p data-i18n="worldDescription">Country colors show the selected total. Select a country or ranking entry for details.</p>
       </div>
       <div class="world-controls">
-        <div class="country-search-group">
+        <div class="suggestion-picker">
           <label for="country-search" data-i18n="countryPickerLabel">Find a country or region</label>
           <div class="country-search-field">
             <input type="text" id="country-search" role="combobox" aria-autocomplete="list" aria-controls="country-options" aria-expanded="false" placeholder="e.g. Taiwan or TW" autocomplete="off" spellcheck="false" disabled>
             <button id="clear-country" type="button" aria-label="Clear country selection" data-i18n-aria="clearCountry" hidden>×</button>
           </div>
-          <div id="country-suggestions" class="country-suggestions" hidden>
+          <div id="country-suggestions" class="picker-suggestions" hidden>
             <ul id="country-options" role="listbox" aria-label="Matching countries or regions" data-i18n-aria="countryOptions"></ul>
             <p id="country-search-status" role="status"></p>
           </div>
         </div>
-        <div>
-          <label for="map-metric" data-i18n="globeMetric">Show on globe</label>
-          <select id="map-metric" disabled>
-              <option value="certificates" selected data-i18n="mapCertificatesTotal">Certificate total</option>
-              <option value="accounts" data-i18n="mapAccountsTotal">Account total</option>
-          </select>
+        <div class="suggestion-picker">
+          <label for="map-metric" data-i18n="globeMetric">Certificate</label>
+          <input type="text" id="map-metric" role="combobox" aria-autocomplete="list" aria-controls="metric-options" aria-expanded="false" autocomplete="off" spellcheck="false" disabled>
+          <div class="picker-suggestions" hidden>
+            <ul id="metric-options" role="listbox" aria-label="Certificate options" data-i18n-aria="metricOptions"></ul>
+            <p role="status"></p>
+          </div>
         </div>
       </div>
       <div class="world-dashboard">
@@ -138,6 +141,29 @@
         <strong data-i18n="coverageNoteTitle">Country-level estimate</strong>
         <p data-i18n="coverageNoteText">Because country values come from profile settings, certificate counts by country may differ slightly from the actual distribution.</p>
       </aside>
+    </section>
+
+    <section class="dashboard-charts" aria-label="Global charts" data-i18n-aria="globalCharts">
+      <article class="dashboard-chart" aria-labelledby="global-trend-title">
+        <h2 id="global-trend-title" data-i18n="globalTrendTitle">Global history</h2>
+        <p id="global-trend-help" data-i18n="globalTrendHelp">Uses the globe’s selected metric. Tap the chart or use the arrow keys to inspect a date.</p>
+        <div class="trend-toolbar">
+          <strong id="global-trend-metric"></strong>
+          <fieldset class="trend-range" id="global-trend-range" disabled>
+            <legend class="sr-only" data-i18n="trendRange">Date range</legend>
+            <label><input type="radio" name="global-trend-range" value="30"><span data-i18n="trend30">30 days</span></label>
+            <label><input type="radio" name="global-trend-range" value="90"><span data-i18n="trend90">90 days</span></label>
+            <label><input type="radio" name="global-trend-range" value="all" checked><span data-i18n="trendAll">All</span></label>
+          </fieldset>
+        </div>
+        <output id="global-trend-current" class="trend-current" aria-live="polite">—</output>
+        <div class="chart-wrap"><svg id="global-trend-chart" role="group" tabindex="0" aria-labelledby="global-trend-title" aria-describedby="global-trend-help"></svg></div>
+      </article>
+      <article class="dashboard-chart" aria-labelledby="global-coverage-title">
+        <h2 id="global-coverage-title" data-i18n="globalCoverageTitle">Certificate adoption by country</h2>
+        <p data-i18n="globalCoverageHelp">Share of accounts with at least one certificate in the eight countries or regions with the most leaderboard accounts.</p>
+        <ul id="global-coverage-chart" class="chart-bars chart-bars-green"></ul>
+      </article>
     </section>
 
     <section class="global-cert-section" aria-labelledby="global-cert-title">
