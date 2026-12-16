@@ -60,6 +60,14 @@
       "certificates": []
     },
     {
+      "username": "AmyLin",
+      "certificates": [
+        "OSCC-SEC",
+        "OSCP",
+        "OSTH"
+      ]
+    },
+    {
       "username": "Andy.Lee",
       "certificates": [
         "OSCP",
