@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "users": [
     {
       "username": "0ran",
@@ -940,7 +940,10 @@
     },
     {
       "username": "LiamChen1171",
-      "certificates": []
+      "certificates": [
+        "OSCP",
+        "OSCP+"
+      ]
     },
     {
       "username": "Liang-Fei.Su",
@@ -3888,6 +3891,10 @@
         "OSEP",
         "OSWE"
       ]
+    },
+    {
+      "username": "mozixreality",
+      "certificates": []
     },
     {
       "username": "msf1314",
