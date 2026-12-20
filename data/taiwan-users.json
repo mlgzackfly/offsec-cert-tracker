@@ -3262,6 +3262,8 @@
     {
       "username": "jdd",
       "certificates": [
+        "OSAI",
+        "OSAI+",
         "OSCP",
         "OSEP"
       ]
