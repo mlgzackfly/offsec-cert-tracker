@@ -876,7 +876,9 @@
     },
     {
       "username": "LINGJHENWANG",
-      "certificates": []
+      "certificates": [
+        "OSDA"
+      ]
     },
     {
       "username": "LINYENJEN",
@@ -917,6 +919,7 @@
         "OSCP",
         "OSDA",
         "OSEP",
+        "OSWE",
         "OSWP"
       ]
     },
@@ -4708,7 +4711,8 @@
     {
       "username": "st3veget4b1e",
       "certificates": [
-        "OSCP"
+        "OSCP",
+        "OSWE"
       ]
     },
     {

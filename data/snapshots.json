@@ -8665,8 +8665,8 @@
       "date": "2026-12-21",
       "total_accounts": 1072,
       "reported_total_accounts": 1072,
-      "accounts_with_credentials": 361,
-      "accounts_without_credentials": 711,
+      "accounts_with_credentials": 362,
+      "accounts_without_credentials": 710,
       "certificates": {
         "KLCP": 9,
         "OSAI": 6,
@@ -8677,7 +8677,7 @@
         "OSCE3": 21,
         "OSCP": 285,
         "OSCP+": 132,
-        "OSDA": 44,
+        "OSDA": 45,
         "OSED": 35,
         "OSEE": 4,
         "OSEP": 84,
@@ -8685,7 +8685,7 @@
         "OSMR": 1,
         "OSTH": 21,
         "OSWA": 30,
-        "OSWE": 70,
+        "OSWE": 72,
         "OSWP": 33
       },
       "certificate_badges": {

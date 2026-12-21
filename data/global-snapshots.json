@@ -202530,10 +202530,10 @@
     },
     {
       "date": "2026-12-21",
-      "total_accounts": 87809,
-      "reported_total_accounts": 88146,
-      "accounts_with_credentials": 26175,
-      "accounts_without_credentials": 61634,
+      "total_accounts": 87826,
+      "reported_total_accounts": 88163,
+      "accounts_with_credentials": 26179,
+      "accounts_without_credentials": 61647,
       "countries_with_accounts": 207,
       "countries_with_credentialed_accounts": 155,
       "unknown_country_accounts": 4309,
@@ -202541,21 +202541,21 @@
         "KLCP": 680,
         "OSAI": 429,
         "OSAI+": 312,
-        "OSCC-SEC": 475,
+        "OSCC-SEC": 476,
         "OSCC-SJD": 63,
         "OSCE": 598,
         "OSCE3": 1190,
-        "OSCP": 20849,
-        "OSCP+": 8495,
-        "OSDA": 1368,
+        "OSCP": 20850,
+        "OSCP+": 8497,
+        "OSDA": 1370,
         "OSED": 1718,
         "OSEE": 162,
-        "OSEP": 4901,
-        "OSIR": 329,
+        "OSEP": 4902,
+        "OSIR": 330,
         "OSMR": 150,
         "OSTH": 613,
         "OSWA": 1482,
-        "OSWE": 4233,
+        "OSWE": 4238,
         "OSWP": 4547
       },
       "certificate_badges": {
@@ -202590,7 +202590,7 @@
           }
         },
         "AE": {
-          "accounts": 635,
+          "accounts": 636,
           "accounts_with_credentials": 205,
           "certificates": {
             "KLCP": 10,
@@ -202607,7 +202607,7 @@
             "OSMR": 1,
             "OSTH": 2,
             "OSWA": 10,
-            "OSWE": 22,
+            "OSWE": 23,
             "OSWP": 31
           }
         },
@@ -202681,7 +202681,7 @@
           "certificates": {}
         },
         "AR": {
-          "accounts": 193,
+          "accounts": 194,
           "accounts_with_credentials": 45,
           "certificates": {
             "KLCP": 2,
@@ -202766,7 +202766,7 @@
             "OSCE": 6,
             "OSCE3": 5,
             "OSCP": 69,
-            "OSCP+": 19,
+            "OSCP+": 20,
             "OSDA": 1,
             "OSED": 7,
             "OSEP": 24,
@@ -202971,7 +202971,7 @@
             "OSMR": 3,
             "OSTH": 7,
             "OSWA": 18,
-            "OSWE": 113,
+            "OSWE": 114,
             "OSWP": 73
           }
         },
@@ -203010,7 +203010,7 @@
           "certificates": {}
         },
         "CA": {
-          "accounts": 2560,
+          "accounts": 2562,
           "accounts_with_credentials": 700,
           "certificates": {
             "KLCP": 14,
@@ -203047,7 +203047,7 @@
           "certificates": {}
         },
         "CH": {
-          "accounts": 647,
+          "accounts": 648,
           "accounts_with_credentials": 230,
           "certificates": {
             "KLCP": 8,
@@ -203230,7 +203230,7 @@
           }
         },
         "DE": {
-          "accounts": 3144,
+          "accounts": 3145,
           "accounts_with_credentials": 1189,
           "certificates": {
             "KLCP": 33,
@@ -203378,7 +203378,7 @@
           "certificates": {}
         },
         "ES": {
-          "accounts": 2008,
+          "accounts": 2009,
           "accounts_with_credentials": 834,
           "certificates": {
             "KLCP": 27,
@@ -203448,7 +203448,7 @@
           "certificates": {}
         },
         "FR": {
-          "accounts": 2392,
+          "accounts": 2393,
           "accounts_with_credentials": 997,
           "certificates": {
             "KLCP": 29,
@@ -203574,7 +203574,7 @@
           "certificates": {}
         },
         "GR": {
-          "accounts": 331,
+          "accounts": 332,
           "accounts_with_credentials": 144,
           "certificates": {
             "KLCP": 3,
@@ -203755,7 +203755,7 @@
           }
         },
         "IL": {
-          "accounts": 768,
+          "accounts": 769,
           "accounts_with_credentials": 221,
           "certificates": {
             "KLCP": 3,
@@ -203787,8 +203787,8 @@
           }
         },
         "IN": {
-          "accounts": 6538,
-          "accounts_with_credentials": 1827,
+          "accounts": 6539,
+          "accounts_with_credentials": 1829,
           "certificates": {
             "KLCP": 74,
             "OSAI": 33,
@@ -203796,9 +203796,9 @@
             "OSCC-SEC": 27,
             "OSCE": 15,
             "OSCE3": 18,
-            "OSCP": 1515,
-            "OSCP+": 772,
-            "OSDA": 44,
+            "OSCP": 1516,
+            "OSCP+": 773,
+            "OSDA": 45,
             "OSED": 42,
             "OSEE": 2,
             "OSEP": 156,
@@ -203931,7 +203931,7 @@
             "OSMR": 11,
             "OSTH": 82,
             "OSWA": 69,
-            "OSWE": 154,
+            "OSWE": 155,
             "OSWP": 116
           }
         },
@@ -204481,7 +204481,7 @@
             "OSDA": 2,
             "OSED": 14,
             "OSEE": 1,
-            "OSEP": 41,
+            "OSEP": 42,
             "OSIR": 2,
             "OSTH": 4,
             "OSWA": 13,
@@ -204627,7 +204627,7 @@
           }
         },
         "PL": {
-          "accounts": 1586,
+          "accounts": 1587,
           "accounts_with_credentials": 721,
           "certificates": {
             "KLCP": 22,
@@ -204711,7 +204711,7 @@
           }
         },
         "QA": {
-          "accounts": 120,
+          "accounts": 121,
           "accounts_with_credentials": 45,
           "certificates": {
             "KLCP": 1,
@@ -204907,7 +204907,7 @@
           }
         },
         "SI": {
-          "accounts": 65,
+          "accounts": 66,
           "accounts_with_credentials": 34,
           "certificates": {
             "KLCP": 4,
@@ -205099,7 +205099,7 @@
         },
         "TW": {
           "accounts": 1072,
-          "accounts_with_credentials": 361,
+          "accounts_with_credentials": 362,
           "certificates": {
             "KLCP": 9,
             "OSAI": 6,
@@ -205110,7 +205110,7 @@
             "OSCE3": 21,
             "OSCP": 285,
             "OSCP+": 132,
-            "OSDA": 44,
+            "OSDA": 45,
             "OSED": 35,
             "OSEE": 4,
             "OSEP": 84,
@@ -205118,7 +205118,7 @@
             "OSMR": 1,
             "OSTH": 21,
             "OSWA": 30,
-            "OSWE": 70,
+            "OSWE": 72,
             "OSWP": 33
           }
         },
@@ -205178,13 +205178,13 @@
           "certificates": {}
         },
         "US": {
-          "accounts": 20783,
-          "accounts_with_credentials": 4225,
+          "accounts": 20786,
+          "accounts_with_credentials": 4226,
           "certificates": {
             "KLCP": 83,
             "OSAI": 83,
             "OSAI+": 49,
-            "OSCC-SEC": 76,
+            "OSCC-SEC": 77,
             "OSCC-SJD": 6,
             "OSCE": 140,
             "OSCE3": 168,
@@ -205194,7 +205194,7 @@
             "OSED": 250,
             "OSEE": 28,
             "OSEP": 642,
-            "OSIR": 44,
+            "OSIR": 45,
             "OSMR": 27,
             "OSTH": 98,
             "OSWA": 287,
