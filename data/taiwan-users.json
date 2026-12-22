@@ -1280,7 +1280,9 @@
     },
     {
       "username": "Ramon2201",
-      "certificates": []
+      "certificates": [
+        "OSCP+"
+      ]
     },
     {
       "username": "Rauma",
