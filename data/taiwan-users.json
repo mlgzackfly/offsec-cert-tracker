@@ -1656,7 +1656,10 @@
     },
     {
       "username": "WhiteBai",
-      "certificates": []
+      "certificates": [
+        "OSCP",
+        "OSCP+"
+      ]
     },
     {
       "username": "Whitedreamer22",
