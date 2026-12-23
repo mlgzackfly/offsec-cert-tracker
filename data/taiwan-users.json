@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "users": [
     {
       "username": "0ran",
@@ -627,6 +627,10 @@
     },
     {
       "username": "ISS-offsec5",
+      "certificates": []
+    },
+    {
+      "username": "IVYCHEN",
       "certificates": []
     },
     {
@@ -3952,7 +3956,10 @@
     },
     {
       "username": "n49817024@gmail.com",
-      "certificates": []
+      "certificates": [
+        "OSCP",
+        "OSCP+"
+      ]
     },
     {
       "username": "nakami",
