@@ -3563,7 +3563,10 @@
     },
     {
       "username": "kyosuke",
-      "certificates": []
+      "certificates": [
+        "OSCP",
+        "OSCP+"
+      ]
     },
     {
       "username": "l1o.ho.sec",
