@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "users": [
     {
       "username": "0ran",
@@ -3544,6 +3544,10 @@
       "certificates": [
         "OSED"
       ]
+    },
+    {
+      "username": "kuangwei",
+      "certificates": []
     },
     {
       "username": "kvs",
