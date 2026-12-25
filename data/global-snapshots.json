@@ -213770,10 +213770,10 @@
     },
     {
       "date": "2026-12-25",
-      "total_accounts": 87972,
-      "reported_total_accounts": 88313,
-      "accounts_with_credentials": 26265,
-      "accounts_without_credentials": 61707,
+      "total_accounts": 87977,
+      "reported_total_accounts": 88318,
+      "accounts_with_credentials": 26266,
+      "accounts_without_credentials": 61711,
       "countries_with_accounts": 207,
       "countries_with_credentialed_accounts": 155,
       "unknown_country_accounts": 4310,
@@ -213785,8 +213785,8 @@
         "OSCC-SJD": 63,
         "OSCE": 599,
         "OSCE3": 1195,
-        "OSCP": 20897,
-        "OSCP+": 8558,
+        "OSCP": 20898,
+        "OSCP+": 8559,
         "OSDA": 1377,
         "OSED": 1725,
         "OSEE": 165,
@@ -213795,8 +213795,8 @@
         "OSMR": 150,
         "OSTH": 615,
         "OSWA": 1487,
-        "OSWE": 4249,
-        "OSWP": 4567
+        "OSWE": 4250,
+        "OSWP": 4568
       },
       "certificate_badges": {
         "KLCP": "https://static.offsec.com/media/lms/credentials/KLCP_Acclaim_Badge.svg",
@@ -214250,7 +214250,7 @@
           "certificates": {}
         },
         "CA": {
-          "accounts": 2565,
+          "accounts": 2566,
           "accounts_with_credentials": 703,
           "certificates": {
             "KLCP": 14,
@@ -214638,7 +214638,7 @@
             "OSMR": 5,
             "OSTH": 7,
             "OSWA": 22,
-            "OSWE": 114,
+            "OSWE": 115,
             "OSWP": 180
           }
         },
@@ -215121,7 +215121,7 @@
           }
         },
         "JM": {
-          "accounts": 23,
+          "accounts": 24,
           "accounts_with_credentials": 2,
           "certificates": {
             "OSCP": 2,
@@ -215151,7 +215151,7 @@
           }
         },
         "JP": {
-          "accounts": 1951,
+          "accounts": 1952,
           "accounts_with_credentials": 705,
           "certificates": {
             "KLCP": 15,
@@ -215760,7 +215760,7 @@
             "OSTH": 10,
             "OSWA": 8,
             "OSWE": 22,
-            "OSWP": 35
+            "OSWP": 36
           }
         },
         "OM": {
@@ -215981,7 +215981,7 @@
           }
         },
         "RO": {
-          "accounts": 678,
+          "accounts": 679,
           "accounts_with_credentials": 256,
           "certificates": {
             "KLCP": 5,
@@ -216123,7 +216123,7 @@
         },
         "SG": {
           "accounts": 4464,
-          "accounts_with_credentials": 1879,
+          "accounts_with_credentials": 1880,
           "certificates": {
             "KLCP": 71,
             "OSAI": 38,
@@ -216132,8 +216132,8 @@
             "OSCC-SJD": 2,
             "OSCE": 35,
             "OSCE3": 126,
-            "OSCP": 1556,
-            "OSCP+": 776,
+            "OSCP": 1557,
+            "OSCP+": 777,
             "OSDA": 85,
             "OSED": 182,
             "OSEE": 29,
@@ -216546,7 +216546,7 @@
           "certificates": {}
         },
         "ZA": {
-          "accounts": 369,
+          "accounts": 370,
           "accounts_with_credentials": 77,
           "certificates": {
             "KLCP": 1,
