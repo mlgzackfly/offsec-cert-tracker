@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "users": [
     {
       "username": "0ran",
@@ -7,6 +7,10 @@
         "OSCP",
         "OSCP+"
       ]
+    },
+    {
+      "username": "0xpichuang",
+      "certificates": []
     },
     {
       "username": "1abhax",
