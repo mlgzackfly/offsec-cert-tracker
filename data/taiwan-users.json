@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "users": [
     {
       "username": "0ran",
@@ -645,6 +645,10 @@
         "OSEP",
         "OSWE"
       ]
+    },
+    {
+      "username": "Ioannes.sun993",
+      "certificates": []
     },
     {
       "username": "IronBlooded",
@@ -3369,6 +3373,10 @@
         "OSCP",
         "OSED"
       ]
+    },
+    {
+      "username": "jimmy32510@gmail.com",
+      "certificates": []
     },
     {
       "username": "jimmycheng",
