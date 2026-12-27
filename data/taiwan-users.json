@@ -2489,6 +2489,10 @@
       ]
     },
     {
+      "username": "crazyfirelee",
+      "certificates": []
+    },
+    {
       "username": "crazymind",
       "certificates": [
         "KLCP",
@@ -3519,6 +3523,7 @@
       "certificates": [
         "OSCP",
         "OSEP",
+        "OSWE",
         "OSWP"
       ]
     },

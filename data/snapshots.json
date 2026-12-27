@@ -9359,10 +9359,10 @@
     },
     {
       "date": "2026-12-27",
-      "total_accounts": 1077,
-      "reported_total_accounts": 1077,
+      "total_accounts": 1078,
+      "reported_total_accounts": 1078,
       "accounts_with_credentials": 368,
-      "accounts_without_credentials": 709,
+      "accounts_without_credentials": 710,
       "certificates": {
         "KLCP": 9,
         "OSAI": 6,
@@ -9381,7 +9381,7 @@
         "OSMR": 1,
         "OSTH": 21,
         "OSWA": 30,
-        "OSWE": 72,
+        "OSWE": 73,
         "OSWP": 33
       },
       "certificate_badges": {
