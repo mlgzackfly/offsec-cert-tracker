@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "users": [
     {
       "username": "0ran",
@@ -4840,7 +4840,8 @@
     {
       "username": "teams",
       "certificates": [
-        "OSWA"
+        "OSWA",
+        "OSWE"
       ]
     },
     {
