@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "users": [
     {
       "username": "0ran",
@@ -1176,6 +1176,10 @@
       "certificates": []
     },
     {
+      "username": "Noflag",
+      "certificates": []
+    },
+    {
       "username": "NotSurprised",
       "certificates": [
         "OSDA"
@@ -1558,7 +1562,10 @@
     },
     {
       "username": "Tokima",
-      "certificates": []
+      "certificates": [
+        "OSCP",
+        "OSCP+"
+      ]
     },
     {
       "username": "TomKuo",
@@ -3082,6 +3089,10 @@
       "certificates": []
     },
     {
+      "username": "howpwn",
+      "certificates": []
+    },
+    {
       "username": "hsinhuakung",
       "certificates": []
     },
@@ -4085,6 +4096,10 @@
         "OSCP",
         "OSCP+"
       ]
+    },
+    {
+      "username": "nirmiana",
+      "certificates": []
     },
     {
       "username": "nlogo",
@@ -5451,6 +5466,10 @@
     },
     {
       "username": "z5155210",
+      "certificates": []
+    },
+    {
+      "username": "zacchung",
       "certificates": []
     },
     {
