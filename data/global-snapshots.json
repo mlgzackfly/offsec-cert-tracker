@@ -233447,10 +233447,10 @@
     },
     {
       "date": "2027-01-01",
-      "total_accounts": 88228,
-      "reported_total_accounts": 88571,
+      "total_accounts": 88236,
+      "reported_total_accounts": 88579,
       "accounts_with_credentials": 26332,
-      "accounts_without_credentials": 61896,
+      "accounts_without_credentials": 61904,
       "countries_with_accounts": 207,
       "countries_with_credentialed_accounts": 155,
       "unknown_country_accounts": 4309,
@@ -233464,7 +233464,7 @@
         "OSCE3": 1197,
         "OSCP": 20939,
         "OSCP+": 8608,
-        "OSDA": 1379,
+        "OSDA": 1380,
         "OSED": 1728,
         "OSEE": 165,
         "OSEP": 4939,
@@ -234162,7 +234162,7 @@
             "OSCE3": 50,
             "OSCP": 987,
             "OSCP+": 391,
-            "OSDA": 79,
+            "OSDA": 80,
             "OSED": 75,
             "OSEE": 13,
             "OSEP": 222,
@@ -234398,7 +234398,7 @@
           "certificates": {}
         },
         "GB": {
-          "accounts": 3849,
+          "accounts": 3850,
           "accounts_with_credentials": 1006,
           "certificates": {
             "KLCP": 17,
@@ -234812,7 +234812,7 @@
           }
         },
         "JO": {
-          "accounts": 183,
+          "accounts": 184,
           "accounts_with_credentials": 92,
           "certificates": {
             "KLCP": 4,
@@ -234831,7 +234831,7 @@
           }
         },
         "JP": {
-          "accounts": 1973,
+          "accounts": 1975,
           "accounts_with_credentials": 711,
           "certificates": {
             "KLCP": 15,
@@ -234914,7 +234914,7 @@
           }
         },
         "KR": {
-          "accounts": 469,
+          "accounts": 470,
           "accounts_with_credentials": 167,
           "certificates": {
             "KLCP": 2,
@@ -236100,7 +236100,7 @@
           "certificates": {}
         },
         "US": {
-          "accounts": 20857,
+          "accounts": 20860,
           "accounts_with_credentials": 4244,
           "certificates": {
             "KLCP": 84,
